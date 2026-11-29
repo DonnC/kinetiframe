@@ -75,6 +75,22 @@ The agent that synthesises the round:
 
 Fixed findings are rechecked by the persona that found them in the next round.
 
+## Tracking findings
+
+The reviewing agent keeps `notes/ux-review/tracker.md`: one row per finding, with a tracker ID
+(`T-001` onwards), every run ID that reported it, its known ID in `findings.md` and its status.
+
+- **new**: imported from a run's `findings.json`, not checked yet.
+- **confirmed**: seen in the screenshots and, where possible, the code or a hands-on check.
+- **not-reproduced** or **test-limit**: couldn't be repeated, or caused by scripted input.
+- **duplicate**: the same problem as another row; name it.
+- **discuss**: needs the maintainer's decision before work.
+- **planned**, then **fixed** (with the commit or PR), then **verified** (with the round that
+  rechecked it). **wont-fix** records why.
+
+The tracker also keeps the rigger's actor pipeline checklist for each round, so a step that breaks
+again is easy to spot.
+
 ## Files
 
 - `personas/`: one brief per persona.
