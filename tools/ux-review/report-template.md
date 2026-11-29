@@ -1,7 +1,9 @@
 # <Persona> review, <date>, run <n>
 
-Device, orientation, build (branch or version), number of phone actions, and whether anything crashed.
-Note any limits of the test, such as scripted strokes having no pressure.
+Device and form (phone, tablet or foldable), orientation, theme, build (edition, version and commit),
+number of phone actions, and whether anything crashed. Note any limits of the test, such as scripted
+strokes having no pressure. The same findings, with the same IDs, go in `findings.json` beside this
+report, in the [findings format](findings-format.md).
 
 ## 1. First impressions
 
@@ -18,12 +20,11 @@ The scores the brief asks for, each with a one-line reason.
 
 ## 4. Issues
 
-| Severity | Area | What's wrong | Why it matters to this persona | Screenshot |
-|---|---|---|---|---|
+| ID | Severity | Area | What's wrong | Why it matters to this persona | Screenshot |
+|---|---|---|---|---|---|
 
-Severity is blocker, major, minor or polish. Areas: home, top bar, bottom bar, tabs, settings, editor,
-timeline, colours, layers, actors, library, packs, audio, export, accessibility, performance, data,
-other.
+IDs, severities and areas are defined in the [findings format](findings-format.md). Add the
+`notes/ux-review/findings.md` ID in brackets when a finding is already listed there.
 
 ## 5. What worked
 

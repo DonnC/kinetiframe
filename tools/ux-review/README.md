@@ -1,6 +1,6 @@
 # UX review panel
 
-Six test personas that use KinetiFrame on a real phone, the way people would, and write a report.
+Six test personas that use KinetiFrame on a phone or tablet, the way people would, and write a report.
 An AI agent plays each persona. Another agent (or a person) reads the reports, checks each finding
 against the screenshots and the code, and turns the confirmed ones into work.
 
@@ -21,20 +21,26 @@ risk, and a run only calls the personas a change affects.
 
 ## How to run one
 
-1. Install the build under test on a **test phone** or as a fresh install. Never run the panel on a
-   phone that holds someone's real work.
-2. Set the device and output folder, then check the helper works:
+1. Start a test device and install the build under test. The emulators come from
+   `tools/dev-setup/emulators.sh` (`start kf-phone`, `start kf-tablet`), and `install-app` installs
+   the play edition on every running device (`KF_EDITION=foss` for the open-source one). Never run
+   the panel on a phone that holds someone's real work.
+2. Set the device and the run folder, named `<persona>-<form>`, then check the helper works:
 
    ```sh
    export KF_DEVICE=<adb serial>          # from `adb devices`
-   export KF_UX_OUT=notes/ux-review/2026-11-24/beginner
-   source tools/ux-review/phone.sh && launch && shot smoke
+   export KF_UX_OUT=notes/ux-review/2026-11-29/beginner-tablet
+   source tools/ux-review/phone.sh && demo_mode && launch && shot 00-smoke && build_info
    ```
 
-3. Start an agent with the persona's brief, this README's rules and the
-   [report template](report-template.md). Run personas one at a time, since they share the phone.
-4. Each run writes `notes/ux-review/<date>/<persona>/report.md` with its screenshots beside it.
-   `notes/` is ignored by Git.
+3. Start an agent with the persona's brief, this README's rules, the
+   [report template](report-template.md) and the [findings format](findings-format.md). Run
+   personas one at a time on a device, since they share it; different devices can run in parallel.
+4. Each run writes `report.md` and `findings.json` in its folder, with its screenshots beside them,
+   and adds its row to the round's `round.md`. `notes/` is ignored by Git.
+
+On a tablet, judge how the app uses the space as well as the brief's scenarios: a stretched phone
+layout, a small canvas or a cramped panel is a `layout` finding.
 
 ## Rules for every run
 
@@ -49,7 +55,11 @@ risk, and a run only calls the personas a change affects.
   meaningful step. Every finding cites a screenshot.
 - Report only what you saw. Mark anything you're not sure of as "unsure", and note when a problem
   may come from scripted input rather than the app.
-- Don't edit files other than the report, and don't build or install anything.
+- Don't edit files other than the report, `findings.json` and `round.md`, and don't build or
+  install anything.
+- `tapl` taps an exact label; `tapc` taps the first label containing the text. Use `holddrag` for
+  anything people would long-press and drag. Two-finger gestures can't be sent; say so if a scenario
+  needs one.
 
 ## After a round
 
@@ -57,7 +67,8 @@ The agent that synthesises the round:
 
 1. reads every report and checks each finding against its screenshots and, where it can, the code;
 2. merges findings into `notes/ux-review/findings.md` with stable IDs, the personas that hit them and
-   how many rounds they've come up in. A finding several personas hit ranks higher;
+   how many rounds they've come up in, using each run's `findings.json` and its `known_id`. A finding
+   several personas hit ranks higher;
 3. sorts them into fix now, next, later and needs discussion, and brings the discussion items to the
    maintainer before any work starts;
 4. adds agreed work to the UX fixes in the [restructuring tracker](../../docs/restructuring.md).
@@ -68,4 +79,5 @@ Fixed findings are rechecked by the persona that found them in the next round.
 
 - `personas/`: one brief per persona.
 - `report-template.md`: the report every persona writes.
+- `findings-format.md`: `findings.json`, `round.md` and the round's folder layout.
 - `phone.sh`: adb helpers for screenshots, labels, taps, strokes and typing.
