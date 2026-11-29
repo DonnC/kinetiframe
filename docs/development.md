@@ -33,11 +33,11 @@ without touching its projects. Data is not shared between the two.
 The examples use the Unix wrapper. On Windows, use `gradlew.bat`.
 
 ```sh
-./gradlew :app:assembleDebug        # build the APK
+./gradlew :app:assembleFossDebug    # build the open-source APK (assemblePlayDebug: Play edition)
 ./gradlew :app:installDebug         # build and install on a connected device
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`.
+The APK is written to `app/build/outputs/apk/foss/debug/` (or `play/debug/`).
 
 ## Check your change
 

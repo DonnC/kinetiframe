@@ -51,7 +51,9 @@ tasks.register("verify") {
         ":studio:testDebugUnitTest",
         ":presentation:testDebugUnitTest",
         ":designsystem:testDebugUnitTest",
-        ":app:testDebugUnitTest",
+        // The app's tests run on the foss edition; its FossEditionTest checks that edition stays
+        // offline and free of Google libraries. Lint and compiling cover the play edition too.
+        ":app:testFossDebugUnitTest",
         ":engine:lintDebug",
         ":data:lintDebug",
         ":media:lintDebug",
@@ -59,10 +61,11 @@ tasks.register("verify") {
         ":studio:lintDebug",
         ":presentation:lintDebug",
         ":designsystem:lintDebug",
-        ":app:lintDebug",
+        ":app:lintFossDebug",
+        ":app:lintPlayDebug",
         // CI compiles the device tests too; compiling them here stops a changed signature from
         // passing locally and failing on GitHub.
-        ":app:compileDebugAndroidTestKotlin",
+        ":app:compileFossDebugAndroidTestKotlin",
         ":designsystem:compileDebugAndroidTestKotlin",
         ":presentation:compileDebugAndroidTestKotlin",
     )

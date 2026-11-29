@@ -24,7 +24,7 @@ other test lives in the module it covers. See the
 ```sh
 ./gradlew :app:testDebugUnitTest             # host tests
 ./gradlew :app:connectedDebugAndroidTest     # device tests
-./gradlew :app:assembleDebug
+./gradlew :app:assembleFossDebug   # or assemblePlayDebug for the Google Play edition
 ```
 
 Licensed under [Apache-2.0](../LICENSE). Bundled content terms are in [NOTICE](../NOTICE).

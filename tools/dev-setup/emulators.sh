@@ -102,8 +102,11 @@ start() {
 install_app() {
   local root apk
   root="$(cd "$(dirname "$0")/../.." && pwd)"
-  (cd "$root" && ./gradlew :app:assembleDebug -q)
-  apk="$root/app/build/outputs/apk/debug/app-debug.apk"
+  # KF_EDITION=foss installs the open-source edition; play (the default) adds Drive backup.
+  local edition="${KF_EDITION:-play}" task
+  task="assemble$(printf '%s' "${edition:0:1}" | tr '[:lower:]' '[:upper:]')${edition:1}Debug"
+  (cd "$root" && ./gradlew ":app:$task" -q)
+  apk="$root/app/build/outputs/apk/$edition/debug/app-$edition-debug.apk"
   for serial in $("$ADB" devices | awk 'NR>1 && $2=="device" {print $1}'); do
     "$ADB" -s "$serial" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
     echo "installing on $serial"; "$ADB" -s "$serial" install -r "$apk" >/dev/null

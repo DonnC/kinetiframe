@@ -56,6 +56,7 @@ import com.donnclab.kinetiframe.presentation.home.HomeRoute
 import com.donnclab.kinetiframe.presentation.library.LibraryOpenTarget
 import com.donnclab.kinetiframe.presentation.library.LibraryRoute
 import com.donnclab.kinetiframe.presentation.library.packs.PackCreatorRoute
+import com.donnclab.kinetiframe.presentation.settings.CloudBackupSection
 import com.donnclab.kinetiframe.presentation.settings.SettingsIntent
 import com.donnclab.kinetiframe.presentation.settings.SettingsScreen
 import com.donnclab.kinetiframe.presentation.settings.SettingsViewModel
@@ -265,6 +266,18 @@ class MainActivity : ComponentActivity() {
                                                 goBack,
                                                 onShareDiagnostics = { shareDiagnostics(this@MainActivity) },
                                                 onNavigate = settingsNavigate,
+                                                // Drive backup exists only in the play edition.
+                                                backup = if (container.cloudBackup.available) {
+                                                    {
+                                                        CloudBackupSection(
+                                                            androidx.lifecycle.viewmodel.compose.viewModel(
+                                                                factory = viewModels,
+                                                            ),
+                                                        )
+                                                    }
+                                                } else {
+                                                    null
+                                                },
                                             )
                                         }
                                     }

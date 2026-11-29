@@ -13,6 +13,8 @@ lifecycleRuntimeCompose = "2.8.7"
 activityCompose = "1.10.1"
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
+# Google sign-in for Drive backup; only the play edition uses it.
+playServicesAuth = "21.3.0"
 googleDevtoolsKsp = "2.3.14"
 jetbrainsKotlinPluginSerialization = "2.4.21"
 kotlinxSerializationCore = "1.13.0"
@@ -36,6 +38,7 @@ spotless = "8.11.0"
 ktlint = "1.8.0"
 
 [libraries]
+play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 junit5-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }
 junit5-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

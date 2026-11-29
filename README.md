@@ -117,10 +117,10 @@ You need **JDK 17** and **Android SDK platform 37**. Gradle is downloaded by the
 ```sh
 git clone https://github.com/DonnC/kinetiframe.git
 cd kinetiframe
-./gradlew :app:assembleDebug      # Windows: gradlew.bat :app:assembleDebug
+./gradlew :app:assembleFossDebug  # Windows: gradlew.bat :app:assembleFossDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`. To build and run every check that CI runs:
+The APK is written to `app/build/outputs/apk/foss/debug/`. To build and run every check that CI runs:
 
 ```sh
 ./gradlew verify

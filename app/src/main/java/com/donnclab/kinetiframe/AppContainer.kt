@@ -8,6 +8,7 @@ import com.donnclab.kinetiframe.actors.data.ActorRepository
 import com.donnclab.kinetiframe.actors.data.PerformanceRepository
 import com.donnclab.kinetiframe.actors.domain.PerformanceChoices
 import com.donnclab.kinetiframe.actors.render.ActorRendering
+import com.donnclab.kinetiframe.backup.createCloudBackup
 import com.donnclab.kinetiframe.data.db.AppDatabase
 import com.donnclab.kinetiframe.data.diagnostics.CrashReportStore
 import com.donnclab.kinetiframe.data.project.ProjectRepository
@@ -71,6 +72,9 @@ class AppContainer(context: Context) {
     val voiceStyles by lazy { VoiceStyles(files) }
     val projectSaver by lazy { ProjectSaver(files, projects, actors, performances, database.projectDao()) }
     val projectTransfers by lazy { ProjectTransfers(files, library, filesDir, appContext.cacheDir) }
+
+    /** Google Drive backup in the play edition; none in the open-source edition. */
+    val cloudBackup by lazy { createCloudBackup(appContext, projects, projectTransfers, filesDir) }
 
     val preferences by lazy { AppPreferencesStore(File(filesDir, "preferences.json")) }
     val crashReports by lazy { CrashReportStore(filesDir) }

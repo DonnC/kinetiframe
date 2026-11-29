@@ -35,6 +35,7 @@ import com.donnclab.kinetiframe.studio.StudioDirectories
  */
 fun appViewModelFactory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
     initializer { SettingsViewModel(container.preferences) }
+    initializer { com.donnclab.kinetiframe.presentation.settings.CloudBackupViewModel(container.cloudBackup) }
     initializer { ProjectManagerViewModel(container.projectCatalog) }
     initializer {
         ActorManagerViewModel(container.actors, ActorReferenceIndex(container.files), container.actorBundles)

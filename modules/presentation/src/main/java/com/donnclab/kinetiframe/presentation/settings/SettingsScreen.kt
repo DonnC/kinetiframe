@@ -50,6 +50,8 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onNavigate: ((com.donnclab.kinetiframe.presentation.common.BottomNavDestination) -> Unit)? = null,
     onShareDiagnostics: () -> Unit = {},
+    /** Google Drive backup in the play edition; null in the open-source edition, which has none. */
+    backup: (@Composable () -> Unit)? = null,
 ) {
     BackHandler(onBack = onBack)
     // A root screen: the same app bar as Home and Library, no extra title (the bottom bar shows
@@ -133,6 +135,10 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            backup?.let {
+                HorizontalDivider()
+                it()
+            }
             HorizontalDivider()
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

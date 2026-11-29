@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Google Drive backup, the play edition's only use of the network. The open-source edition
+         has no network permission at all. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

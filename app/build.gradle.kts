@@ -19,6 +19,15 @@ android {
         generateLocaleConfig = true
     }
 
+    // Two editions from one codebase. foss is the open-source app: offline, no network permission,
+    // no proprietary libraries; it ships on GitHub and F-Droid. play adds Google Drive backup and
+    // ships on Google Play. Only src/play and playImplementation may use Google libraries.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("foss") { dimension = "edition" }
+        create("play") { dimension = "edition" }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".dev"
@@ -82,6 +91,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.compose.colorpicker)
     implementation(libs.lucide.icons)
+    "playImplementation"(libs.play.services.auth)
     testImplementation(libs.androidx.core)
     testImplementation(libs.androidx.junit)
     testImplementation(libs.junit)
