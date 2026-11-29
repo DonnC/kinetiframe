@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.donnclab.kinetiframe.presentation.settings
 
+import android.app.Activity
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -42,7 +43,8 @@ import com.donnclab.kinetiframe.presentation.common.asString
 fun CloudBackupSection(model: CloudBackupViewModel) {
     val state by model.state.collectAsState()
     val consent = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
-        model.handleIntent(CloudBackupIntent.Consented(it.data))
+        // Backing out of Google's screen is a choice, not an error: nothing to report.
+        if (it.resultCode == Activity.RESULT_OK) model.handleIntent(CloudBackupIntent.Consented(it.data))
     }
     LaunchedEffect(model) {
         model.effect.collect { effect ->
