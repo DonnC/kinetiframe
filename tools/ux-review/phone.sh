@@ -2,6 +2,8 @@
 #   export KF_DEVICE=<adb serial> KF_UX_OUT=notes/ux-review/<date>/<persona>
 #   source tools/ux-review/phone.sh
 # KF_PACKAGE defaults to the debug build; use com.donnclab.kinetiframe for a release build.
+# zsh doesn't split "$A shell ..." into words the way sh does; make it behave like sh.
+[ -n "${ZSH_VERSION:-}" ] && setopt SH_WORD_SPLIT
 : "${KF_DEVICE:?Set KF_DEVICE to the adb serial of the phone to test}"
 KF_PACKAGE="${KF_PACKAGE:-com.donnclab.kinetiframe.dev}"
 KF_UX_OUT="${KF_UX_OUT:-notes/ux-review/scratch}"
