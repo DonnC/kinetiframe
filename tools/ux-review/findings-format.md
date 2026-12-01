@@ -89,8 +89,9 @@ its folder name, and its findings to its own IDs.
 - **reproduced**: `yes` (seen twice), `no` (tried again, didn't happen) or `not-tried`.
 - **known_id**: the ID in `notes/ux-review/findings.md` when it's already listed there, such as
   `R1-07`. Check that file before writing a finding.
-- **checklist**: for briefs with a workflow checklist (the rigger's actor pipeline), one entry per
-  step: `result` is `pass`, `partial`, `fail` or `blocked`. Leave it out otherwise.
+- **checklist**: for briefs with a checklist (the rigger's actor pipeline, the director's
+  features), one entry per step or feature: `result` is `pass`, `partial`, `fail` or `blocked`.
+  Leave it out otherwise.
 - **top5**: finding IDs, most important first.
 
 Use plain JSON: double quotes, no comments, no trailing commas. Check it with

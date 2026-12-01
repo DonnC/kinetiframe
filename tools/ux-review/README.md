@@ -1,6 +1,6 @@
 # UX review panel
 
-Six test personas that use KinetiFrame on a phone or tablet, the way people would, and write a report.
+Seven test personas that use KinetiFrame on a phone or tablet, the way people would, and write a report.
 An AI agent plays each persona. Another agent (or a person) reads the reports, checks each finding
 against the screenshots and the code, and turns the confirmed ones into work.
 
@@ -18,6 +18,7 @@ risk, and a run only calls the personas a change affects.
 | Rig and puppet animator | [rigger](personas/rigger.md) | Tests KF's bet on actors, skeletons and performances | Actor and Actor Studio changes |
 | Accessibility and ergonomics tester | [access](personas/access.md) | Finds what the others can't see: labels, targets, contrast, large text | Every release, big UI changes |
 | Production stress tester | [stress](personas/stress.md) | Lost work breaks trust faster than anything | Storage, format or performance changes, every release |
+| Short-film director | [director](personas/director.md) | Real work uses every feature together over hundreds of frames | Before a release, and after big studio changes |
 
 ## How to run one
 
@@ -94,6 +95,8 @@ again is easy to spot.
 ## Files
 
 - `personas/`: one brief per persona.
+- `scenarios/`: complete short films a director run makes end to end: [The Stubborn Ball](scenarios/the-stubborn-ball.md)
+  (story with Tavi, packs, voice and camera) and [Stickman Showdown](scenarios/stickman-fight.md) (a fight).
 - `report-template.md`: the report every persona writes.
 - `findings-format.md`: `findings.json`, `round.md` and the round's folder layout.
 - `phone.sh`: adb helpers for screenshots, labels, taps, strokes and typing.
