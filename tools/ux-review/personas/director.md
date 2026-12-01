@@ -43,8 +43,8 @@ Reruns must cost less than the first run without testing less:
 - Use the known paths below instead of exploring. Explore only when a path fails, and then for at
   most 6 actions before marking the feature and moving on.
 - Draw with Shapes where you can: one swipe per line, and outlines that close.
-- Set the film's length first (Frames grid: select all, copy, paste after, doubling) and stop at the
-  planned count; count it once rather than after every step.
+- Set the film's length when you create the project (New Project, Length in seconds), or later
+  with Frames grid, Add frames. Don't build frames by copy and paste.
 - Hold drawings instead of redrawing; copy and paste repeated poses.
 - One reproduction attempt per finding. Say "unsure" rather than spending actions to be certain.
 - Do the checklist features in the scenario's order, and write each result into `findings.json` as
@@ -61,6 +61,7 @@ Known paths on the tablet workspace (the phone's are in its overflow menu):
 | Actor performance | Tracks, Add assets, Actor performance; presets in Actor Studio, then Save and Return |
 | Pack items | Library, Packs, open a pack; tap an item to place it mid-canvas, or drag it into place |
 | Shapes | Swipe each shape; the next swipe confirms the last, so tap Confirm only after the final one |
+| Text timing | Select the text, move the playhead, then Starts here or Ends here in the Text panel |
 | Camera effect | Top bar Camera, Presets; Preview shows the result, Draw goes back |
 | Frame image | Top bar Frame image, then the staged picture in the system picker |
 | Hide the tools panel | Eye on the Tools heading; the floating eye brings it back |

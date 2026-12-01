@@ -26,7 +26,7 @@ closed. Tavi stands small at the right edge as the announcer.
 | Voice-over and sound | Tavi's line; the hit's sound | Library audio: Run Through the Plan (voice), Latchline Spar (hit) |
 | Camera | Push in, a shake on the hit, a fade out. No other effects | Camera presets: Push in, Impact shake, Fade out |
 | Embedded image | A fight poster on the stage's back wall | Frame image, staged picture (below) |
-| Text | "SHOWDOWN" title, "K.O." end card | Text tool, display font |
+| Text | "SHOWDOWN" title on 0-11, "K.O." end card on 60-71 | Text tool, display font; Starts here and Ends here time each |
 | Export | The finished short | Export video, 16:9 |
 
 ## Beats
