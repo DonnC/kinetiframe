@@ -53,6 +53,7 @@ import com.donnclab.kinetiframe.presentation.studio.timeline.LayerPanel
 import com.donnclab.kinetiframe.presentation.studio.timeline.durationFramesFor
 import com.donnclab.kinetiframe.presentation.studio.toUiText
 import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolPanel
+import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolsHandle
 import com.donnclab.kinetiframe.presentation.studio.workspace.usesWorkspace
 import com.donnclab.kinetiframe.studio.StudioEffect
 import com.donnclab.kinetiframe.studio.StudioIntent
@@ -358,7 +359,11 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                 !windowWidthClass().isCompact && ui.panels.layerSheetVisible
             }
             Row(Modifier.fillMaxSize().padding(innerPadding)) {
-                if (workspace && panelsShown) WorkspaceToolPanel(state, viewModel::handleIntent)
+                if (workspace && panelsShown && ui.panels.workspaceToolsOpen) {
+                    WorkspaceToolPanel(state, viewModel::handleIntent, onHide = {
+                        ui.panels.workspaceToolsOpen = false
+                    })
+                }
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     Box(
                         modifier = Modifier
@@ -378,6 +383,11 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                         EditorCanvasStack(viewModel, state, host, ui, storage.actorRendering, commands)
                         if (workspace && docksLayers && panelsShown) {
                             EditorSidePanel(Modifier.align(Alignment.TopEnd)) { EditorLayers(viewModel, state) }
+                        }
+                        if (workspace && panelsShown && !ui.panels.workspaceToolsOpen) {
+                            WorkspaceToolsHandle(ui.panels.workspaceToolsHandle, {
+                                ui.panels.workspaceToolsOpen = true
+                            })
                         }
                     }
                     if (workspace) WorkspaceDockedTracks(state, host, ui, storage, commands)

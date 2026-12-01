@@ -23,6 +23,10 @@ internal class EditorPanels {
      *  timeline's layers button opens it beside the canvas. */
     var workspaceLayersOpen by mutableStateOf(false)
 
+    /** The tablet workspace's tools panel; hidden, a draggable eye over the canvas brings it back. */
+    var workspaceToolsOpen by mutableStateOf(true)
+    val workspaceToolsHandle = mutableStateOf(androidx.compose.ui.geometry.Offset.Zero)
+
     /** Showing the audience's framing through the camera instead of editing artwork. Shared by the
      *  canvas and the camera controls, which sit on the canvas on a phone and in the top bar on a tablet. */
     val cameraPreview =

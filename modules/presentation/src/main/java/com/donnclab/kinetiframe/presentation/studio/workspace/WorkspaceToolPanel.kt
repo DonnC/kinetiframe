@@ -3,6 +3,7 @@ package com.donnclab.kinetiframe.presentation.studio.workspace
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import com.composables.icons.lucide.Eraser
+import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Lasso
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.PaintBucket
@@ -84,7 +87,12 @@ private const val TOOLS_PER_ROW = 3
  * narrow popup beside a floating rail; a tablet has room to keep them in view while drawing.
  */
 @Composable
-internal fun WorkspaceToolPanel(state: StudioState, onIntent: (StudioIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun WorkspaceToolPanel(
+    state: StudioState,
+    onIntent: (StudioIntent) -> Unit,
+    onHide: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     WorkspacePanelSurface(modifier.width(EditorTokens.workspaceToolPanelWidth)) {
         // Fits the height without scrolling: compact tiles, one colour row, and the tool's settings
         // in the rest. Only settings that cannot fit scroll, inside their own area.
@@ -92,7 +100,13 @@ internal fun WorkspaceToolPanel(state: StudioState, onIntent: (StudioIntent) -> 
             Modifier.fillMaxHeight().padding(Dimens.spaceM),
             verticalArrangement = Arrangement.spacedBy(Dimens.spaceS),
         ) {
-            PanelHeading(stringResource(R.string.workspace_tools))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { PanelHeading(stringResource(R.string.workspace_tools)) }
+                // Hides the panel for the full view; the eye left over the canvas brings it back.
+                IconButton(onClick = onHide) {
+                    Icon(Lucide.EyeOff, stringResource(R.string.workspace_tools_hide), tint = EditorTokens.dark)
+                }
+            }
             tools.chunked(TOOLS_PER_ROW).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
                     row.forEach { tool ->

@@ -8,6 +8,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- On tablets, the eye on the Tools heading hides the tools panel for a full view; a small eye over
+  the canvas, which can be dragged aside, brings it back.
 - Performances can be saved from Actors as well as from a project. They belong to the actor, and any
   project can place them.
 - New Project starts on a canvas that matches how you work: landscape (16:9) when the app is set

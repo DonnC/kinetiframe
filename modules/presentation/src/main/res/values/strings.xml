@@ -862,6 +862,8 @@
     <string name="tool_pose_limb">Pose Limb</string>
     <string name="tool_construction_shapes">Construction shapes</string>
     <string name="workspace_tools">Tools</string>
+    <string name="workspace_tools_hide">Hide tools</string>
+    <string name="workspace_tools_show">Show tools</string>
     <string name="workspace_tool_shapes">Shapes</string>
     <string name="workspace_colour">Colour</string>
     <string name="workspace_collapse_layers">Hide layers panel</string>
