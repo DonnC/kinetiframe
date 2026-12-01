@@ -8,6 +8,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- Tapping a drawing in a pack's tray places it in the middle of the visible canvas; dragging still
+  drops it where you let go. Screen readers get a Place on the canvas action.
 - On tablets, the eye on the Tools heading hides the tools panel for a full view; a small eye over
   the canvas, which can be dragged aside, brings it back.
 - Performances can be saved from Actors as well as from a project. They belong to the actor, and any

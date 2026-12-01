@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -378,6 +379,7 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                             // both fill it, so a drag's window position minus this one is canvas-local.
                             .onGloballyPositioned { coordinates ->
                                 ui.tray.canvasRootPositionInWindow = coordinates.positionInWindow()
+                                ui.tray.canvasRootSize = coordinates.size.toSize()
                             },
                     ) {
                         EditorCanvasStack(viewModel, state, host, ui, storage.actorRendering, commands)

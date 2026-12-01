@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -45,6 +46,9 @@ internal class PackTrayState {
     var dragPosition by mutableStateOf<Offset?>(null)
     var canvasRootPositionInWindow by mutableStateOf(Offset.Zero)
 
+    /** The canvas Box's size in pixels, so a tapped item can land in the middle of what is visible. */
+    var canvasRootSize by mutableStateOf(Size.Zero)
+
     suspend fun load(manifest: LibraryItemManifest, storage: EditorStorageViewModel, projectId: String) {
         loading = true
         error = null
@@ -74,17 +78,35 @@ internal class PackTrayState {
         val position = dragPosition
         cancelDrag()
         if (item == null || position == null) return null
-        val local = position - canvasRootPositionInWindow
+        val (stageX, stageY) = toStage(state, position - canvasRootPositionInWindow) ?: return null
+        val stage = state.project.stage
+        if (stageX < 0f || stageY < 0f || stageX > stage.width || stageY > stage.height) return null
+        return StudioIntent.Selection.StampBitmap(item.thumbnail, stageX, stageY)
+    }
+
+    /**
+     * A tapped item lands in the middle of the visible canvas, so it is in view at any zoom. When
+     * the view shows no stage there (panned far off), it lands in the stage's centre instead.
+     */
+    fun place(item: PackTrayItem, state: StudioState): StudioIntent {
+        val stage = state.project.stage
+        val centre = toStage(state, Offset(canvasRootSize.width / 2f, canvasRootSize.height / 2f))
+            ?.takeIf { (x, y) ->
+                canvasRootSize != Size.Zero && x in 0f..stage.width.toFloat() &&
+                    y in 0f..stage.height.toFloat()
+            }
+        val (x, y) = centre ?: (stage.width / 2f to stage.height / 2f)
+        return StudioIntent.Selection.StampBitmap(item.thumbnail, x, y)
+    }
+
+    /** Inverts the canvas's pan and zoom, so a point in the canvas Box maps to the stage. */
+    private fun toStage(state: StudioState, local: Offset): Pair<Float, Float>? {
         val forward = Matrix().apply { setValues(state.canvas.matrixValues) }
         val inverse = Matrix()
         if (!forward.invert(inverse)) return null
         val points = floatArrayOf(local.x, local.y)
         inverse.mapPoints(points)
-        val stageX = points[0]
-        val stageY = points[1]
-        val stage = state.project.stage
-        if (stageX < 0f || stageY < 0f || stageX > stage.width || stageY > stage.height) return null
-        return StudioIntent.Selection.StampBitmap(item.thumbnail, stageX, stageY)
+        return points[0] to points[1]
     }
 }
 
@@ -119,6 +141,8 @@ internal fun PackTrayOverlay(
                     is PackDragEvent.End -> tray.drop(state)?.let(onIntent)
 
                     is PackDragEvent.Cancel -> tray.cancelDrag()
+
+                    is PackDragEvent.Tap -> onIntent(tray.place(event.item, state))
                 }
             },
             modifier = Modifier.fillMaxSize(),

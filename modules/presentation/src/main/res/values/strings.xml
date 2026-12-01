@@ -177,6 +177,7 @@
     <string name="pack_picker_search">Search packs &amp; items</string>
     <string name="pack_picker_empty">No matching packs</string>
     <string name="pack_tray_move">Move pack tray</string>
+    <string name="pack_tray_place">Place on the canvas</string>
     <string name="pack_tray_expand">Expand pack</string>
     <string name="pack_tray_minimize">Minimize pack</string>
     <string name="pack_tray_close">Close pack</string>
