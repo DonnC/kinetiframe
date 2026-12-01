@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material3.AlertDialog
@@ -61,9 +62,12 @@ fun LinkedDrawingScopeDialog(
                 }
             }
         },
+        // Labelled: changing or extending a hold starts here, and an icon alone went unfound.
         confirmButton = {
-            IconButton(onClick = onHold) {
-                Icon(Icons.Default.Link, stringResource(R.string.linked_drawing_hold_another))
+            TextButton(onClick = onHold) {
+                Icon(Icons.Default.DateRange, null)
+                Spacer(Modifier.width(Dimens.spaceS))
+                Text(stringResource(R.string.linked_drawing_hold_another), style = MaterialTheme.typography.labelMedium)
             }
         },
         dismissButton = {

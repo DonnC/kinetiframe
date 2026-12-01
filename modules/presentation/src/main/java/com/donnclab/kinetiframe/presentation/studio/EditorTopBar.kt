@@ -351,21 +351,24 @@ fun EditorTopBar(
                             }
                         },
                     )
-                    EditorAssetMenu(
-                        assetsExpanded,
-                        { assetsExpanded = false },
-                        state.project.backgroundAssetId != null,
-                        BackgroundMenuActions(
-                            onChoose = onSetBackgroundClick,
-                            onRemove = { onIntent(StudioIntent.Background.Remove) },
-                            onSaveBackground = onAddBackgroundToLibraryClick,
-                            onSaveFrame = onAddCurrentFrameToLibraryClick,
-                            onToggleBackground = { onIntent(StudioIntent.Background.ToggleVisibility) },
-                            onChooseFromLibrary = onBackgroundFromLibraryClick,
-                        ),
-                        state.canvas.backgroundVisible,
-                    )
                 }
+            }
+            // Outside the overflow branch: the wide bar's Background button opens this too.
+            Box {
+                EditorAssetMenu(
+                    assetsExpanded,
+                    { assetsExpanded = false },
+                    state.project.backgroundAssetId != null,
+                    BackgroundMenuActions(
+                        onChoose = onSetBackgroundClick,
+                        onRemove = { onIntent(StudioIntent.Background.Remove) },
+                        onSaveBackground = onAddBackgroundToLibraryClick,
+                        onSaveFrame = onAddCurrentFrameToLibraryClick,
+                        onToggleBackground = { onIntent(StudioIntent.Background.ToggleVisibility) },
+                        onChooseFromLibrary = onBackgroundFromLibraryClick,
+                    ),
+                    state.canvas.backgroundVisible,
+                )
             }
         }
     }

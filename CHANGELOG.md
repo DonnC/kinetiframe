@@ -23,6 +23,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 - Actor Studio's bottom bar icons are light on its dark bar in the light theme too.
 - Screen readers name the colour wheel and its opacity and brightness sliders, with their values,
   and Home's New project button.
+- On tablets, the studio bar's Background button opens the background menu again; it did nothing.
+- A held drawing's dialog labels its Change held frames button, the way to extend or move a hold.
 
 ## 0.1.1 - 2026-11-27
 
