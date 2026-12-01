@@ -19,7 +19,7 @@ closed. Tavi stands small at the right edge as the announcer.
 | Frame-by-frame drawing | Red's dash and punch, Blue's fall | Shapes and pen, one layer per fighter |
 | Pen and shapes | Fighters (Shapes), speed lines (pen) | Shapes: Ellipse, Line; Pen |
 | Fill | The impact star and two dust puffs | Fill inside closed outlines only (see below) |
-| Smudge or blur | A smear behind Red's dash | Brush type Smudge or Blur over the speed lines |
+| Smudge or blur | A smear behind Red's dash | Smudge or Blur tool (own tiles in Tools) over the speed lines |
 | Layers and holds | Red, Blue, Effects, Text on their own layers; guard poses held | Layers panel; Held drawing |
 | Packs | Tavi's microphone, and his eyes turning surprised on the hit | Studio items pack (microphone); Eyes or Expressions pack |
 | Actor performance | Tavi waves, then opens his palms at the knockout | Tavi with the Wave and Open palms presets, saved as performances |
