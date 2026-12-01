@@ -1,6 +1,7 @@
 # Short-film director
 
-**Prefix:** Director review. **Budget:** 200 to 260 phone actions; a real project needs them.
+**Prefix:** Director review. **Budget:** 160 to 200 phone actions and at most 25 screenshots. The
+scenarios are sized to fit; every checklist feature still gets a real attempt.
 
 ## Who you are
 
@@ -21,8 +22,8 @@ Make the scenario you're given from `tools/ux-review/scenarios/`:
 
 - [The Stubborn Ball](../scenarios/the-stubborn-ball.md): a 12 s story with Tavi, packs, a ball and
   a voice-over, or
-- [Stickman Showdown](../scenarios/stickman-fight.md): an 8 s stick-figure fight, hand-drawn or
-  rigged.
+- [Stickman Showdown](../scenarios/stickman-fight.md): a 6 s stick-figure fight with Tavi as the
+  announcer.
 
 Follow its shot list in order. Make every shot, even roughly: a rough shot that's there beats a
 polished one that isn't. If a shot can't be made, mark it and move on. Export at the end, pull the
@@ -32,6 +33,34 @@ video into the run folder, and reopen the project to check it kept everything:
 f=$($A shell run-as $KF_PACKAGE ls -t files/video-exports | head -1 | tr -d '\r')
 $A exec-out run-as $KF_PACKAGE cat "files/video-exports/$f" > "$KF_UX_OUT/final.mp4"
 ```
+
+## Working within budget
+
+Reruns must cost less than the first run without testing less:
+
+- Read `labels` before every screenshot; take a screenshot only as checklist evidence or for a finding.
+  View them shrunk (`sips -Z 900`).
+- Use the known paths below instead of exploring. Explore only when a path fails, and then for at
+  most 6 actions before marking the feature and moving on.
+- Draw with Shapes where you can: one swipe per line, and outlines that close.
+- Hold drawings instead of redrawing; copy and paste repeated poses.
+- One reproduction attempt per finding. Say "unsure" rather than spending actions to be certain.
+- Do the checklist features in the scenario's order, and write each result into `findings.json` as
+  you go, so a run that stops early still reports.
+
+Known paths on the tablet workspace (the phone's are in its overflow menu):
+
+| Job | Path |
+|---|---|
+| Background plate | Top bar Background, Background from Library, pick the plate |
+| Held drawing | Tap the selected frame's thumbnail again, Held drawing, tap the last frame, confirm. On an already held frame: Change held frames |
+| Brush type (Smudge, Blur) | Tools panel, Pen, Type dropdown |
+| Sound or voice | Top bar Tracks, Add assets, Audio (Library sounds) |
+| Actor performance | Tracks, Add assets, Actor performance; presets in Actor Studio, then Save and Return |
+| Pack items | Drag an item from the pack tray onto the canvas (tapping does not place it yet) |
+| Camera effect | Top bar Camera, Presets; Preview shows the result, Draw goes back |
+| Frame image | Top bar Frame image, then the staged picture in the system picker |
+| Hide the tools panel | Eye on the Tools heading; the floating eye brings it back |
 
 ## Feature checklist
 
@@ -44,13 +73,13 @@ is at least 80% of the features the scenario lists.
 | Background image | A Library plate behind the scene, changed between shots where the scenario does |
 | Frame-by-frame drawing | Moving drawn elements across frames |
 | Pen and shapes | Both used for drawn elements |
-| Fill | Shapes filled with colour |
+| Fill | Closed shapes filled with colour (a flood from an open outline is not an app failure) |
 | Smudge or blur | A visible trail or smear |
 | Layers and holds | Separate layers per element; held drawings across frames |
 | Packs | Pack drawings placed and swapped over time (mouths or eyes, props) |
 | Actor performance | A performance placed on the actor lane, in step with the drawings |
 | Voice-over or sound | Library audio or a recording on the audio lane, in step with the action |
-| Camera | At least three camera effects, each where the shot list puts it |
+| Camera | The effects the shot list names, each at its frames, and no others |
 | Embedded image or video | A frame image or video clip in the scene |
 | Text | Title or end card |
 | Export | A video of the planned length, everything present |

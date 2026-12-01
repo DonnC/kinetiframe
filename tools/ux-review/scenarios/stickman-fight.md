@@ -1,55 +1,70 @@
 # Scenario: Stickman Showdown
 
-An 8-second, high-energy stick-figure fight: the classic first serious project for young
-animators online. It pushes timing, impact frames and camera work harder than any other test,
-and it can be made hand-drawn, rigged, or both.
+A 6-second stick-figure fight on a stage, called by Tavi from ringside. It is built to use every
+feature on the director checklist in one short, with about a dozen drawings, so a run fits its
+budget without skipping any feature.
 
-**Canvas.** YouTube 16:9, 1920 x 1080, 24 fps, 192 frames, animated mostly on twos (one drawing
-held for two frames), with ones (a new drawing every frame) for the fastest moves. Project name:
-"<Prefix> Stickman Showdown".
+**Canvas.** YouTube 16:9, 1920 x 1080, 12 fps, 72 frames. Project name: "<Prefix> Stickman
+Showdown".
 
-**Fighters.** Red (left) and Blue (right). A stick figure is a circle head and five lines (spine,
-two arms, two legs), so each pose is quick to draw with Shapes (Ellipse, Line) or the pen.
+**Cast.** Red (left) and Blue (right) are stick figures: a circle head and five lines. Draw them with
+Shapes (Ellipse for the head, Line for the limbs) so the poses are quick and every outline is
+closed. Tavi stands small at the right edge as the announcer.
 
-## Two ways to make it
+## What it uses and where it comes from
 
-- **Hand-drawn (frame by frame):** each fighter on its own layer, so a fighter's held pose doesn't
-  have to be redrawn when the other moves.
-- **Rigged:** make an actor "<Prefix> Stick fighter" from the human template, drawing thin stick
-  parts on each bone, then pose keys for each beat and save performances ("Jab", "Kick", "Fall").
-  Place Red as the actor and draw Blue frame by frame, so both pipelines meet in one scene.
-
-Do the rigged version if the run's budget allows; note which you used.
+| Feature | Where in the story | Source in the app |
+|---|---|---|
+| Background image | The stage, throughout | Background, Background from Library: Curtain stage |
+| Frame-by-frame drawing | Red's dash and punch, Blue's fall | Shapes and pen, one layer per fighter |
+| Pen and shapes | Fighters (Shapes), speed lines (pen) | Shapes: Ellipse, Line; Pen |
+| Fill | The impact star and two dust puffs | Fill inside closed outlines only (see below) |
+| Smudge or blur | A smear behind Red's dash | Brush type Smudge or Blur over the speed lines |
+| Layers and holds | Red, Blue, Effects, Text on their own layers; guard poses held | Layers panel; Held drawing |
+| Packs | Tavi's microphone, and his eyes turning surprised on the hit | Studio items pack (microphone); Eyes or Expressions pack |
+| Actor performance | Tavi waves, then opens his palms at the knockout | Tavi with the Wave and Open palms presets, saved as performances |
+| Voice-over and sound | Tavi's line; the hit's sound | Library audio: Run Through the Plan (voice), Latchline Spar (hit) |
+| Camera | Push in, a shake on the hit, a fade out. No other effects | Camera presets: Push in, Impact shake, Fade out |
+| Embedded image | A fight poster on the stage's back wall | Frame image, staged picture (below) |
+| Text | "SHOWDOWN" title, "K.O." end card | Text tool, display font |
+| Export | The finished short | Export video, 16:9 |
 
 ## Beats
 
-| # | Frames | Action | Timing | Effects | Camera |
-|---|---|---|---|---|---|
-| 1 | 0-23 | Face-off: both in guard stance, slight bounce | twos, 3 drawings each | Title "SHOWDOWN" | Slow push in |
-| 2 | 24-35 | Red anticipates (leans back), then dashes | twos, then ones on the dash | Speed lines; smudge on the dash | Pan with Red |
-| 3 | 36-47 | Red's jab, Blue's head snaps back | ones on contact | Impact star (Shape, filled yellow), 2-frame white flash layer | Impact shake |
-| 4 | 48-71 | Blue recovers, spinning kick | twos; smear frame (one stretched, blurred drawing) mid-spin | Blur on the smear | Whip pan |
-| 5 | 72-95 | Red blocks, both slide back | twos, a held block pose | Dust puffs (circles, filled grey) | Handheld |
-| 6 | 96-143 | Exchange: three quick hits | ones on each contact, twos between | A star per hit; "Latchline Spar" on each | Shake on each hit |
-| 7 | 144-167 | Blue's final uppercut, Red flies up and falls | ones up, twos down; hold the landing 6 frames | Big impact frame, dust | Tilt up then down |
-| 8 | 168-191 | Blue's victory pose; "K.O." | hold | Text "K.O.", victory sting | Fade out |
+| # | Frames | Action | Drawings | Camera |
+|---|---|---|---|---|
+| 1 | 0-11 | Both fighters in guard; title "SHOWDOWN"; poster on the wall | Red guard, Blue guard (each held 0-23) | Push in, 0-11 |
+| 2 | 12-23 | Tavi waves and starts his line, microphone in hand | none (actor and packs) | none |
+| 3 | 24-35 | Red dashes in with speed lines and a smear | Red dash 1 (24-29), dash 2 (30-35) with smear | none |
+| 4 | 36-41 | Red's punch lands; Blue snaps back; star; hit sound at 36; Tavi's eyes go surprised | Red punch, Blue snap, star | Impact shake, 36-39 only |
+| 5 | 42-59 | Blue falls and lands in two dust puffs | Blue falling (42-47), Blue down (48-71, held) | none |
+| 6 | 60-71 | "K.O."; Tavi opens his palms | none | Fade out, 64-71 |
 
-## What it must use
+About eleven drawings in all; every other frame is a hold.
 
-Background (Scene · Old village or Curtain stage), pen and shapes, fill, smudge or blur, layers,
-holds, onion skin, copy and paste of frames, camera effects (push, pan, shake, whip, tilt, fade),
-sound effects from the Library, text, export, and for the rigged version the actor, its presets or
-keys, a saved performance and its placement.
+## Fill: closed outlines only
 
-## Timing rules the tester should check the app supports
+Fill floods the area around the tap on the current layer until it meets a line. It fills cleanly
+only when the shape is fully enclosed. Draw the star and the puffs with Shapes, or close the pen
+outline so its ends overlap, then fill inside. Report a flood only if it happens inside a closed
+outline.
 
-- Holding a pose over 2 to 6 frames without redrawing (held drawing, or duplicate frame).
-- A shake that lasts only the 2 to 4 frames of contact.
-- A 1 to 2 frame flash on a layer above everything.
-- Playback at 24 fps that keeps time with the hits' sound.
+## Camera: only what the story needs
+
+Use exactly the three effects in the table, at those frames. Don't add others to test them; extra
+effects are not a pass.
+
+## Staging the poster (testers only)
+
+Frame image uses Android's photo picker. Before starting, push a picture and pick only it:
+
+```sh
+$A push app/src/main/assets/samples/room-background.png /sdcard/Pictures/KF-poster.png
+$A shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/KF-poster.png
+```
 
 ## Done when
 
-The export plays for 8 s at 24 fps: both fighters readable, hits land on the sound with a shake and
-a star, the smear reads as speed, the knockout lands and holds, and "K.O." ends it. The project
-reopens intact.
+The export plays for 6 s at 12 fps on the stage plate: both fighters readable, the punch lands on
+the sound with the shake and the star, the smear reads as speed, Blue lands and holds, Tavi waves and
+reacts, and "K.O." fades out. The project reopens intact.
