@@ -35,6 +35,7 @@ import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Hand
 import com.composables.icons.lucide.Lasso
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Package
 import com.composables.icons.lucide.PaintBucket
 import com.composables.icons.lucide.Pen
 import com.composables.icons.lucide.Shapes
@@ -90,6 +91,9 @@ private val tools = listOf(
 
 private const val TOOLS_PER_ROW = 3
 
+/** The tools panel's Packs shortcut: whether a pack tray is open, and how to choose a pack. */
+internal data class WorkspacePacks(val open: Boolean, val onOpen: () -> Unit)
+
 /**
  * The tablet workspace's left panel: the tools as labelled tiles, the current colour with quick
  * swatches, and the chosen tool's settings, always open. On a phone the same settings live in a
@@ -100,6 +104,7 @@ internal fun WorkspaceToolPanel(
     state: StudioState,
     onIntent: (StudioIntent) -> Unit,
     onHide: () -> Unit,
+    packs: WorkspacePacks,
     modifier: Modifier = Modifier,
 ) {
     WorkspacePanelSurface(modifier.width(EditorTokens.workspaceToolPanelWidth)) {
@@ -116,12 +121,22 @@ internal fun WorkspaceToolPanel(
                     Icon(Lucide.EyeOff, stringResource(R.string.workspace_tools_hide), tint = EditorTokens.dark)
                 }
             }
-            tools.chunked(TOOLS_PER_ROW).forEach { row ->
+            tools.chunked(TOOLS_PER_ROW).forEachIndexed { index, row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
                     row.forEach { tool ->
                         ToolTile(tool.icon, stringResource(tool.label), tool.selected(state), Modifier.weight(1f)) {
                             onIntent(tool.choose(state))
                         }
+                    }
+                    // Packs closes the last row: a shortcut to Library, Packs, lit while a tray is open.
+                    if (index == tools.lastIndex / TOOLS_PER_ROW) {
+                        ToolTile(
+                            Lucide.Package,
+                            stringResource(R.string.workspace_tool_packs),
+                            packs.open,
+                            Modifier.weight(1f),
+                            packs.onOpen,
+                        )
                     }
                 }
             }

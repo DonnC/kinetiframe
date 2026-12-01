@@ -39,8 +39,9 @@ internal class EditorPanels {
     var showPresetLibrary by mutableStateOf(false)
     var showLibraryPicker by mutableStateOf(false)
 
-    /** The Library picker was opened to choose a background, so it shows background images only. */
-    var libraryPickerBackgroundsOnly by mutableStateOf(false)
+    /** The Library picker was opened for one kind (a background, or a pack from the tools panel), so
+     *  it shows that kind only. Null shows everything the editor can place. */
+    var libraryPickerOnly by mutableStateOf<com.donnclab.kinetiframe.core.actor.document.LibraryItemKind?>(null)
     var showRecordAudioDialog by mutableStateOf(false)
 
     /** Stage position for a new text node. */

@@ -117,7 +117,7 @@ private fun DrawingTopBar(
         onSavePackClick = host.packCreatorConfig?.onSavePack?.let { { commands.saves.savePack() } },
         onExportClick = host.onExport?.let { export -> { commands.saves.saveThen(export) } },
         onBackgroundFromLibraryClick = {
-            panels.libraryPickerBackgroundsOnly = true
+            panels.libraryPickerOnly = com.donnclab.kinetiframe.core.actor.document.LibraryItemKind.BACKGROUND_IMAGE
             panels.showLibraryPicker = true
         },
     )

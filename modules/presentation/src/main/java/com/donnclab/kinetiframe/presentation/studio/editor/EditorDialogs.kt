@@ -75,15 +75,11 @@ internal fun EditorDialogs(
     }
     if (panels.showLibraryPicker) {
         LibraryPickerDialog(
-            allowedKinds = if (panels.libraryPickerBackgroundsOnly) {
-                setOf(com.donnclab.kinetiframe.core.actor.document.LibraryItemKind.BACKGROUND_IMAGE)
-            } else {
-                EditorLibraryKinds
-            },
+            allowedKinds = panels.libraryPickerOnly?.let(::setOf) ?: EditorLibraryKinds,
             projectId = state.project.id,
             onDismiss = {
                 panels.showLibraryPicker = false
-                panels.libraryPickerBackgroundsOnly = false
+                panels.libraryPickerOnly = null
             },
             onOpenPack = { manifest -> ui.tray.manifest = manifest },
             onPick = onLibraryPick,

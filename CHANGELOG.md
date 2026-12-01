@@ -8,6 +8,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- The tablet tools panel has a Packs tile, a shortcut to choosing a pack from the Library; its tray
+  opens over the canvas and the tile stays lit while it's open. The panel's tiles now fill three even rows.
 - The bundled packs' drawings show readable names ("Smile", "Microphone") instead of IDs such as
   "ls-mouth-smile", in the tray, for screen readers and in search.
 - New Project takes an optional length in seconds and starts with that many blank frames; the

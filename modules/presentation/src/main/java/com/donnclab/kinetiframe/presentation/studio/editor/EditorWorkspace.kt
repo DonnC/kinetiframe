@@ -54,6 +54,7 @@ import com.donnclab.kinetiframe.presentation.studio.camera.CameraWorkspacePolicy
 import com.donnclab.kinetiframe.presentation.studio.timeline.LayerPanel
 import com.donnclab.kinetiframe.presentation.studio.timeline.durationFramesFor
 import com.donnclab.kinetiframe.presentation.studio.toUiText
+import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspacePacks
 import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolPanel
 import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolsHandle
 import com.donnclab.kinetiframe.presentation.studio.workspace.usesWorkspace
@@ -250,7 +251,7 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
     /** Places a picked library item where its kind belongs. */
     fun applyLibraryPick(manifest: LibraryItemManifest) {
         panels.showLibraryPicker = false
-        panels.libraryPickerBackgroundsOnly = false
+        panels.libraryPickerOnly = null
         scope.launch {
             storage.pickFromLibrary(manifest, state.project.id, System.currentTimeMillis(), media.audioDirectory).fold(
                 onSuccess = { pick ->
@@ -370,6 +371,12 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                             viewModel.handleIntent(intent)
                         },
                         onHide = { ui.panels.workspaceToolsOpen = false },
+                        packs = WorkspacePacks(open = ui.tray.manifest != null) {
+                            // The same picker as Library, Packs; choosing one opens its tray.
+                            ui.panels.libraryPickerOnly =
+                                com.donnclab.kinetiframe.core.actor.document.LibraryItemKind.PACK
+                            ui.panels.showLibraryPicker = true
+                        },
                     )
                 }
                 Column(Modifier.weight(1f).fillMaxHeight()) {
