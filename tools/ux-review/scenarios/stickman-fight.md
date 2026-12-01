@@ -1,7 +1,7 @@
 # Scenario: Stickman Showdown
 
 A 6-second stick-figure fight on a stage, called by Tavi from ringside. It is built to use every
-feature on the director checklist in one short, with about a dozen drawings, so a run fits its
+feature on the director checklist in one short, with seven drawings, so a run fits its
 budget without skipping any feature.
 
 **Canvas.** YouTube 16:9, 1920 x 1080, 12 fps, 72 frames. Project name: "<Prefix> Stickman
