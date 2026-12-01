@@ -102,7 +102,8 @@ class LibraryTransfers(
             val destination = File(cacheDir, "pack-tray-${UUID.randomUUID()}.png")
             library.copyPackItemTo(manifest.libraryItemId, entry.file, destination, manifest.scope, projectIdForScope)
                 .orThrow()
-            PackTrayItem(entry.file, entry.name, decode(destination, "Could not read \"${entry.name}\""))
+            val name = com.donnclab.kinetiframe.library.bundled.BundledPackNames.readable(entry.name)
+            PackTrayItem(entry.file, name, decode(destination, "Could not read \"$name\""))
         }
     }
 

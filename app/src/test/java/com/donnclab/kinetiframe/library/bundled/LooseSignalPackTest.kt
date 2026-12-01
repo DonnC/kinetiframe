@@ -53,6 +53,8 @@ class LooseSignalPackTest {
             ZipFile(File(assets, BundledDemoInstaller.packAssetPath(id))).use { zip ->
                 manifest.items.forEach { drawing ->
                     assertTrue(drawing.name.isNotBlank())
+                    // Every bundled drawing shows a readable name, never its "ls-" ID (T-006).
+                    assertFalse(BundledPackNames.readable(drawing.name).startsWith("ls-"), drawing.name)
                     val image = zip.getInputStream(zip.getEntry(drawing.file)).use { ImageIO.read(it) }
                     assertNotNull(image)
                     assertTrue(image.width > 0 && image.height > 0)

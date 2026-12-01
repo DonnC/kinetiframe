@@ -8,6 +8,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- The bundled packs' drawings show readable names ("Smile", "Microphone") instead of IDs such as
+  "ls-mouth-smile", in the tray, for screen readers and in search.
 - New Project takes an optional length in seconds and starts with that many blank frames; the
   Frames grid's Add frames adds a chosen number at the end.
 - An actor performance placed in a film that already has frames is trimmed to end with the film
