@@ -33,14 +33,14 @@ closed. Tavi stands small at the right edge as the announcer.
 
 | # | Frames | Action | Drawings | Camera |
 |---|---|---|---|---|
-| 1 | 0-11 | Both fighters in guard; title "SHOWDOWN"; poster on the wall | Red guard, Blue guard (each held 0-23) | Push in, 0-11 |
+| 1 | 0-11 | Both fighters in guard; title "SHOWDOWN" (0-11 only); poster on the wall | Red guard, Blue guard (each held 0-23) | Push in, 0-11 |
 | 2 | 12-23 | Tavi waves and starts his line, microphone in hand | none (actor and packs) | none |
-| 3 | 24-35 | Red dashes in with speed lines and a smear | Red dash 1 (24-29), dash 2 (30-35) with smear | none |
-| 4 | 36-41 | Red's punch lands; Blue snaps back; star; hit sound at 36; Tavi's eyes go surprised | Red punch, Blue snap, star | Impact shake, 36-39 only |
-| 5 | 42-59 | Blue falls and lands in two dust puffs | Blue falling (42-47), Blue down (48-71, held) | none |
-| 6 | 60-71 | "K.O."; Tavi opens his palms | none | Fade out, 64-71 |
+| 3 | 24-35 | Red dashes in with speed lines and a smudge smear | Red dash (held 24-35) | none |
+| 4 | 36-47 | Red's punch lands; Blue snaps back; filled star; hit sound at 36; Tavi's eyes go surprised | Red punch, Blue snap (held 36-47), star (36-39) | Impact shake, 36-39 only |
+| 5 | 48-71 | Blue lies down; "K.O." (60-71); Tavi opens his palms | Blue down (held 48-71) | Fade out, 64-71 |
 
-About eleven drawings in all; every other frame is a hold.
+Seven drawings in all (two guards, dash, punch, snap, down, star); every other frame is a hold.
+Each drawing is a few Shapes swipes, so the whole short fits the budget with every feature tried.
 
 ## Fill: closed outlines only
 
