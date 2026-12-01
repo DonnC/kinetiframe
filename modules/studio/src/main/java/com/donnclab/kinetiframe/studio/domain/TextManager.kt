@@ -22,6 +22,8 @@ class TextManager(private val updateState: ((StudioState) -> StudioState) -> Uni
                 alignment = options.alignment,
                 x = x,
                 y = y,
+                // Text starts where it is added and runs to the end; the text panel changes both.
+                firstFrame = state.animation.currentFrame,
             )
             state.copy(
                 scene = state.scene.copy(

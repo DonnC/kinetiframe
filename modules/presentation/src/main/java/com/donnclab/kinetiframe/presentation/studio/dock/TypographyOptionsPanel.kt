@@ -162,6 +162,11 @@ fun TypographyOptionsPanel(state: StudioState, onIntent: (StudioIntent) -> Unit,
 
                     HorizontalDivider(modifier = Modifier.padding(vertical = Dimens.spaceL))
 
+                    selectedNode?.let { node ->
+                        TextFrameRange(node, state.animation.currentFrame, onIntent)
+                        HorizontalDivider(modifier = Modifier.padding(vertical = Dimens.spaceL))
+                    }
+
                     // Size
                     StandardSlider(
                         label = stringResource(R.string.tool_size),

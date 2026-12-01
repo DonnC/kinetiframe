@@ -130,7 +130,7 @@ class SelectionManager(
                         )
                 }
                 var nodes = state.scene.nodes.filterValues { node ->
-                    node is TextNode && node.isVisible &&
+                    node is TextNode && node.showsOn(state.animation.currentFrame) &&
                         area.matches(listOf(corners(node, density, fontRegistry)), state.selection.partialInclude)
                 }
                 if (area.isTap) {

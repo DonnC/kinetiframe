@@ -927,6 +927,11 @@
     <string name="text_font">Font</string>
     <string name="text_select_font">Select Font</string>
     <string name="text_color">Color</string>
+    <string name="text_frames_range">Shows on frames %1$d to %2$d</string>
+    <string name="text_frames_to_end">Shows from frame %1$d to the end</string>
+    <string name="text_starts_here">Starts here</string>
+    <string name="text_ends_here">Ends here</string>
+    <string name="text_to_the_end">Run to the end</string>
     <string name="pivot_confirm">Confirm pivot</string>
     <string name="pivot_cancel">Cancel pivot</string>
     <string name="palette_retry">Retry palettes</string>

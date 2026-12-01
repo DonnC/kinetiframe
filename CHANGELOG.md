@@ -8,6 +8,9 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- Text has a frame range: new text starts on the frame it's added and runs to the end, and the
+  text panel's Starts here and Ends here buttons time it from the playhead. Text saved before this
+  still shows on every frame.
 - Drawing the next shape confirms the one waiting, so a figure built from several shapes needs no
   confirm tap between them.
 - Tapping a layer's name selects it; tapping the selected layer's name renames it, so choosing a
