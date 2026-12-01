@@ -8,6 +8,10 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- Drawing the next shape confirms the one waiting, so a figure built from several shapes needs no
+  confirm tap between them.
+- Tapping a layer's name selects it; tapping the selected layer's name renames it, so choosing a
+  layer no longer opens the keyboard.
 - Tapping a drawing in a pack's tray places it in the middle of the visible canvas; dragging still
   drops it where you let go. Screen readers get a Place on the canvas action.
 - On tablets, the eye on the Tools heading hides the tools panel for a full view; a small eye over
@@ -20,6 +24,8 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Fixed
 
+- The tablet tools panel has Smudge and Blur, which only the phone offered.
+- The tablet text tool's font list was empty.
 - Autosave could lose a whole session if the app was closed abruptly: it waited for a pause in
   editing that might never come. It now also saves at least every 20 seconds while there are
   changes, and whenever the app is paused.

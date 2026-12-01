@@ -360,15 +360,22 @@ fun CanvasInputLayer(
                     constructionShape,
                     constructionPreviewPending,
                 )
-                if (constructionShape != null && constructionPreviewPending && gesture.constructionSession == null) {
-                    // A pending construction preview owns the canvas until Check or X;
+                // Starting the next shape confirms the one waiting, as drawing apps do, so a figure
+                // built from several shapes doesn't need a confirm tap between them.
+                val confirmsPending = constructionShape != null && constructionPreviewPending &&
+                    gesture.constructionSession == null && action == MotionEvent.ACTION_DOWN
+                if (confirmsPending) gesture.commitsPendingShape = true
+                if (!confirmsPending && constructionShape != null && constructionPreviewPending &&
+                    gesture.constructionSession == null
+                ) {
+                    // Otherwise a pending construction preview owns the canvas until Check or X;
                     // never fall through to freehand Brush input.
                     if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                         gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                     }
                     return@pointerInteropFilter true
                 }
-                if (canStartConstruction || gesture.constructionSession != null) {
+                if (confirmsPending || canStartConstruction || gesture.constructionSession != null) {
                     when (action) {
                         MotionEvent.ACTION_DOWN -> {
                             val session = ConstructionShapeSession(requireNotNull(constructionShape))
@@ -394,13 +401,14 @@ fun CanvasInputLayer(
                                         timestamp = event.eventTime,
                                     )
                                 session.update(sample)
-                                session.preview()?.let(onConstructionPreview)
+                                session.preview()?.let { gesture.previewShape(it, onIntent, onConstructionPreview) }
                             }
                             return@pointerInteropFilter true
                         }
 
                         MotionEvent.ACTION_UP -> {
-                            gesture.constructionSession?.complete()?.let(onConstructionPreview)
+                            gesture.constructionSession?.complete()
+                                ?.let { gesture.previewShape(it, onIntent, onConstructionPreview) }
                             gesture.constructionSession = null
                             gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                             return@pointerInteropFilter true

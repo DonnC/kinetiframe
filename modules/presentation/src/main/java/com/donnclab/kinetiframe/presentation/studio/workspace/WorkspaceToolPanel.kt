@@ -29,8 +29,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import com.composables.icons.lucide.Droplets
 import com.composables.icons.lucide.Eraser
 import com.composables.icons.lucide.EyeOff
+import com.composables.icons.lucide.Hand
 import com.composables.icons.lucide.Lasso
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.PaintBucket
@@ -77,6 +79,13 @@ private val tools = listOf(
     WorkspaceTool(Lucide.Type, R.string.tool_text, { it.tool.activeTool == DrawingTool.TEXT }) {
         StudioIntent.Draw.SelectTool(DrawingTool.TEXT)
     },
+    // The phone dock's smudge and blur; the workspace panel had left them out.
+    WorkspaceTool(Lucide.Hand, R.string.tool_smudge, { it.tool.activeTool == DrawingTool.SMUDGE }) {
+        StudioIntent.Draw.SelectTool(DrawingTool.SMUDGE)
+    },
+    WorkspaceTool(Lucide.Droplets, R.string.tool_blur, { it.tool.activeTool == DrawingTool.BLUR }) {
+        StudioIntent.Draw.SelectTool(DrawingTool.BLUR)
+    },
 )
 
 private const val TOOLS_PER_ROW = 3
@@ -121,7 +130,12 @@ internal fun WorkspaceToolPanel(
             val colour = Color((state.tool.configs[DrawingTool.BRUSH] ?: ToolConfig()).color)
             WorkspaceColourRow(colour) { onIntent(StudioIntent.Draw.SetBrushColor(it.toArgb())) }
             HorizontalDivider()
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+            // Text's settings hold a font list that scrolls by itself and needs a bounded height:
+            // inside this scroll it measured to nothing and showed an empty list.
+            val scrolls = state.tool.activeTool != DrawingTool.TEXT
+            Column(
+                Modifier.weight(1f).then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+            ) {
                 ToolOptionsContent(state, state.tool.activeTool, onIntent, onDismiss = {})
             }
         }

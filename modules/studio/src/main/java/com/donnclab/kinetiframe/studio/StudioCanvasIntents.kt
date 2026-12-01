@@ -283,9 +283,10 @@ class StudioCanvasIntents(private val store: StudioStore, private val session: S
     }
 
     fun handleConstructionShapeIntent(intent: StudioIntent.Construction) {
-        if (intent == StudioIntent.Construction.Confirm) {
-            session.drawingManager.bakeConstructionShape(store.state.constructionShape.previewStrokes)
-        }
+        val pending = store.state.constructionShape.previewStrokes
+        val commits = intent == StudioIntent.Construction.Confirm ||
+            (intent is StudioIntent.Construction.SetPreview && intent.commitPending)
+        if (commits && pending.isNotEmpty()) session.drawingManager.bakeConstructionShape(pending)
         store.update { it.reduceConstructionSetting(intent) }
     }
 }

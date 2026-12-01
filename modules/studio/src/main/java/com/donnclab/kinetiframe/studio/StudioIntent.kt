@@ -429,7 +429,9 @@ sealed class StudioIntent : ViewIntent {
         object Redo : Camera()
     }
     sealed class Construction : StudioIntent() {
-        data class SetPreview(val strokes: List<List<TouchPoint>>) : Construction()
+        /** [commitPending] bakes the shape already waiting first: the next shape has started. */
+        data class SetPreview(val strokes: List<List<TouchPoint>>, val commitPending: Boolean = false) :
+            Construction()
         data class SetDockPosition(val offset: Point2) : Construction()
         object Confirm : Construction()
         object Cancel : Construction()
