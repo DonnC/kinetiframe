@@ -75,7 +75,9 @@ object MultilineTextRenderer {
      */
     private fun createLayout(textNode: TextNode, typeface: Typeface, density: Float): StaticLayout {
         val textPaint = createTextPaint(textNode, typeface, density)
-        val desiredWidth = StaticLayout.getDesiredWidth(textNode.text, textPaint)
+        // Round up: truncating left the layout a fraction short, wrapping a word's last letter
+        // onto its own line ("SHOWDOW" / "N").
+        val desiredWidth = kotlin.math.ceil(StaticLayout.getDesiredWidth(textNode.text, textPaint))
             .toInt()
             .coerceAtLeast(MIN_LAYOUT_WIDTH_PX)
         return StaticLayout.Builder.obtain(textNode.text, 0, textNode.text.length, textPaint, desiredWidth)
@@ -105,7 +107,9 @@ object MultilineTextRenderer {
             style = Paint.Style.STROKE
             strokeWidth = 3f
         }
-        canvas.drawRect(-width / 2f, -height / 2f, width / 2f, height / 2f, paint)
+        // The canvas is already moved to the layout's corner, so the frame starts at 0, 0; centring
+        // it again drew it half a text-width left of the words.
+        canvas.drawRect(0f, 0f, width, height, paint)
     }
 
     private const val MIN_LAYOUT_WIDTH_PX = 100

@@ -927,6 +927,8 @@
     <string name="text_font">Font</string>
     <string name="text_select_font">Select Font</string>
     <string name="text_color">Color</string>
+    <string name="camera_preview_banner">Camera preview: drawing is paused</string>
+    <string name="camera_preview_back_to_drawing">Back to drawing</string>
     <string name="add_project_length">Length</string>
     <string name="add_project_length_seconds">Seconds (optional)</string>
     <string name="add_project_length_open">Leave empty to start with one frame and add as you go</string>

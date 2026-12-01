@@ -50,6 +50,7 @@ import com.donnclab.kinetiframe.presentation.common.windowWidthClass
 import com.donnclab.kinetiframe.presentation.studio.StudioViewModel
 import com.donnclab.kinetiframe.presentation.studio.actorstudio.hasActorStudioChanges
 import com.donnclab.kinetiframe.presentation.studio.actorstudio.sketch.ActorSketchEditor
+import com.donnclab.kinetiframe.presentation.studio.camera.CameraWorkspacePolicy
 import com.donnclab.kinetiframe.presentation.studio.timeline.LayerPanel
 import com.donnclab.kinetiframe.presentation.studio.timeline.durationFramesFor
 import com.donnclab.kinetiframe.presentation.studio.toUiText
@@ -361,9 +362,15 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
             }
             Row(Modifier.fillMaxSize().padding(innerPadding)) {
                 if (workspace && panelsShown && ui.panels.workspaceToolsOpen) {
-                    WorkspaceToolPanel(state, viewModel::handleIntent, onHide = {
-                        ui.panels.workspaceToolsOpen = false
-                    })
+                    WorkspaceToolPanel(
+                        state,
+                        { intent ->
+                            // As on the phone dock: choosing a drawing tool leaves the camera preview.
+                            if (CameraWorkspacePolicy.selectsArtwork(intent)) ui.panels.cameraPreview.value = false
+                            viewModel.handleIntent(intent)
+                        },
+                        onHide = { ui.panels.workspaceToolsOpen = false },
+                    )
                 }
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     Box(

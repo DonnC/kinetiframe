@@ -130,12 +130,7 @@ internal fun WorkspaceToolPanel(
             val colour = Color((state.tool.configs[DrawingTool.BRUSH] ?: ToolConfig()).color)
             WorkspaceColourRow(colour) { onIntent(StudioIntent.Draw.SetBrushColor(it.toArgb())) }
             HorizontalDivider()
-            // Text's settings hold a font list that scrolls by itself and needs a bounded height:
-            // inside this scroll it measured to nothing and showed an empty list.
-            val scrolls = state.tool.activeTool != DrawingTool.TEXT
-            Column(
-                Modifier.weight(1f).then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier),
-            ) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 ToolOptionsContent(state, state.tool.activeTool, onIntent, onDismiss = {})
             }
         }

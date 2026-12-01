@@ -62,6 +62,9 @@ object EditorTokens {
 
     // The dock's option panels.
     val textPanelWidth = 220.dp
+
+    /** The font list scrolls inside this height, so the panels holding it can scroll too. */
+    val fontListMaxHeight = 320.dp
     val confirmIcon = 22.dp
     val closeButton = 24.dp
     val resetButton = 28.dp

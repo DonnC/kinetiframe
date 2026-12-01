@@ -247,10 +247,16 @@ fun CanvasInputLayer(
                                 val hitText = nodes.values.filterIsInstance<TextNode>().lastOrNull { node ->
                                     textHit(node, mappedPoint, displayDensity, fontRegistry)
                                 }
-                                if (hitText != null) {
-                                    onIntent(StudioIntent.Text.TriggerEditDialog(hitText.id))
-                                } else {
-                                    onIntent(StudioIntent.Text.TriggerAddTextDialog(mappedX, mappedY))
+                                // A first tap selects the text, so the panel shows its timing and
+                                // style; tapping the selected text edits its words.
+                                when {
+                                    hitText == null -> onIntent(
+                                        StudioIntent.Text.TriggerAddTextDialog(mappedX, mappedY),
+                                    )
+
+                                    hitText.isSelected -> onIntent(StudioIntent.Text.TriggerEditDialog(hitText.id))
+
+                                    else -> onIntent(StudioIntent.Text.SelectTextNode(hitText.id))
                                 }
                                 gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                                 return@pointerInteropFilter true

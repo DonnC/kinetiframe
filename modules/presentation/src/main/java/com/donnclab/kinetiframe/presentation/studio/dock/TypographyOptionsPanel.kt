@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -252,7 +252,6 @@ fun FontSelectionPanel(
 
     Column(
         modifier = modifier
-            .fillMaxHeight()
             .width(EditorTokens.textPanelWidth)
             .background(
                 androidx.compose.material3.MaterialTheme.colorScheme.surface,
@@ -280,7 +279,8 @@ fun FontSelectionPanel(
         HorizontalDivider(modifier = Modifier.padding(vertical = Dimens.spaceS))
 
         LazyColumn(
-            modifier = Modifier.weight(1f),
+            // Its own bounded height: hosts put these settings in a scrolling column.
+            modifier = Modifier.heightIn(max = EditorTokens.fontListMaxHeight),
             verticalArrangement = Arrangement.spacedBy(Dimens.spaceXs),
         ) {
             items(fontRegistry.availableFonts) { font ->

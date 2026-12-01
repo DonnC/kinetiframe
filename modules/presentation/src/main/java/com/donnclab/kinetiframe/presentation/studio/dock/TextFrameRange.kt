@@ -3,6 +3,7 @@ package com.donnclab.kinetiframe.presentation.studio.dock
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
@@ -42,13 +43,27 @@ internal fun TextFrameRange(node: TextNode, currentFrame: Int, onIntent: (Studio
                     update(node.copy(firstFrame = currentFrame, lastFrame = end))
                 },
                 modifier = Modifier.weight(1f),
-            ) { Text(stringResource(R.string.text_starts_here), maxLines = 1) }
+                contentPadding = PaddingValues(horizontal = Dimens.spaceXs),
+            ) {
+                Text(
+                    stringResource(R.string.text_starts_here),
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                )
+            }
             OutlinedButton(
                 onClick = {
                     update(node.copy(firstFrame = minOf(node.firstFrame, currentFrame), lastFrame = currentFrame))
                 },
                 modifier = Modifier.weight(1f),
-            ) { Text(stringResource(R.string.text_ends_here), maxLines = 1) }
+                contentPadding = PaddingValues(horizontal = Dimens.spaceXs),
+            ) {
+                Text(
+                    stringResource(R.string.text_ends_here),
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                )
+            }
         }
         if (node.lastFrame != null) {
             TextButton(onClick = { update(node.copy(lastFrame = null)) }) {

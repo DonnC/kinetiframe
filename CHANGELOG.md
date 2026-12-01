@@ -33,6 +33,13 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Fixed
 
+- The tablet text panel scrolls again, so a text's timing buttons are in reach; the font list
+  scrolls within its own height, which also fixes it in the phone's tool menu.
+- With the Text tool, the first tap on a text selects it; tapping it again edits its words.
+- A text's selection frame sits on its words instead of half a width to the left, and short words no
+  longer wrap their last letter onto a new line.
+- After saving a camera effect, picking a tablet tool returns to drawing, and a banner says when the
+  canvas is in camera preview, with Back to drawing.
 - The tablet tools panel has Smudge and Blur, which only the phone offered.
 - The tablet text tool's font list was empty.
 - Autosave could lose a whole session if the app was closed abruptly: it waited for a pause in

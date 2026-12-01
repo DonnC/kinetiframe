@@ -81,6 +81,12 @@ internal fun BoxScope.EditorCanvasStack(
         projectAssetManager = viewModel.projectAssetManager,
         videoFrameProvider = viewModel.videoFrameProvider,
     )
+    if (showsCamera && cameraPreview.value && !state.animation.isPlaying) {
+        com.donnclab.kinetiframe.presentation.studio.camera.CameraPreviewBanner(
+            onDraw = { cameraPreview.value = false },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+    }
     if (showsCamera && !workspace) {
         CameraControls(
             viewModel,
