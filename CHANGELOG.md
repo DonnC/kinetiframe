@@ -6,6 +6,24 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ## Unreleased
 
+### Changed
+
+- Performances can be saved from Actors as well as from a project. They belong to the actor, and any
+  project can place them.
+- New Project starts on a canvas that matches how you work: landscape (16:9) when the app is set
+  to landscape or the device is held that way, vertical (9:16) otherwise.
+- Layers can move up and down from their menu as well as by dragging the grip.
+
+### Fixed
+
+- Autosave could lose a whole session if the app was closed abruptly: it waited for a pause in
+  editing that might never come. It now also saves at least every 20 seconds while there are
+  changes, and whenever the app is paused.
+- At large text sizes, New Project's frame-rate chips no longer squeeze the last one into a column.
+- Actor Studio's bottom bar icons are light on its dark bar in the light theme too.
+- Screen readers name the colour wheel and its opacity and brightness sliders, with their values,
+  and Home's New project button.
+
 ## 0.1.1 - 2026-11-27
 
 A smaller app with one Tavi. The APK goes from 175 MB to 20 MB.

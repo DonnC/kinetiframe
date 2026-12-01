@@ -80,6 +80,23 @@ fun StageDimensions.qualityLabel(): String {
 
 private const val UHD_SHORT_SIDE = 2160
 
+/**
+ * The canvas a new project starts with: the shape the animator works in. It follows the app's
+ * orientation setting, and with Follow device, how the device is held now (owner decision): a
+ * landscape tablet starts on YouTube 16:9 instead of a narrow 9:16 strip.
+ */
+fun defaultCanvasFor(
+    orientation: com.donnclab.kinetiframe.preferences.model.StudioOrientation,
+    heldLandscape: Boolean,
+): CanvasPreset {
+    val landscape = when (orientation) {
+        com.donnclab.kinetiframe.preferences.model.StudioOrientation.LANDSCAPE -> true
+        com.donnclab.kinetiframe.preferences.model.StudioOrientation.PORTRAIT -> false
+        com.donnclab.kinetiframe.preferences.model.StudioOrientation.DEVICE -> heldLandscape
+    }
+    return if (landscape) CanvasPresets.YouTube else CanvasPresets.TikTok
+}
+
 /** The shape as a ratio such as "9:16" or "4:5". */
 fun StageDimensions.ratioLabel(): String {
     tailrec fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)
@@ -93,7 +110,7 @@ fun StageDimensions.ratioLabel(): String {
  *  the edited [customDimensions] when [CanvasPreset.isCustom], the preset's own fixed size
  *  otherwise. */
 data class CanvasSizeSelection(
-    // Vertical video is what most phone animators post, so a new project starts there.
+    // New Project passes defaultCanvasFor(...); TikTok is only the fallback.
     val preset: CanvasPreset = CanvasPresets.TikTok,
     val customDimensions: StageDimensions = CanvasPresets.Custom.dimensions,
 ) {

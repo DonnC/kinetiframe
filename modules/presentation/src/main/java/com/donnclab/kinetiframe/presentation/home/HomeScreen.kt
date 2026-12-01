@@ -40,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Folder
@@ -248,7 +250,10 @@ fun HomeScreen(
             contentColor = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = Dimens.spaceL, bottom = Dimens.bottomNavHeight + Dimens.spaceL),
+                .padding(end = Dimens.spaceL, bottom = Dimens.bottomNavHeight + Dimens.spaceL)
+                // Its label didn't reach accessibility services, so screen readers and tests saw
+                // an unnamed button (T-027).
+                .semantics { contentDescription = fabDescription },
         )
     }
 

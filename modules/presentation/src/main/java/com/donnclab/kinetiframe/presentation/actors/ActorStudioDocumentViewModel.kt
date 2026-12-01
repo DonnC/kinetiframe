@@ -252,14 +252,9 @@ class ActorStudioDocumentViewModel(
         if (currentState.loading || currentState.isSaving) return
         val actor = currentState.manifest ?: return
         val revision = currentState.revision ?: return
-        val destination =
-            projectId
-                ?: run {
-                    sendEffect(
-                        ActorStudioDocumentEffect.ShowError(UiText.Resource(R.string.actor_performance_needs_project)),
-                    )
-                    return
-                }
+        // Opened from a project, the performance belongs to that project; opened from Actors, it
+        // belongs to the actor, and any project can place it (T-010).
+        val destination = projectId ?: com.donnclab.kinetiframe.actors.data.PerformanceRepository.actorShelf(actorId)
         updateState { it.copy(isSaving = true) }
         viewModelScope.launch {
             // A preset applied but never separately keyframed must still produce a performance

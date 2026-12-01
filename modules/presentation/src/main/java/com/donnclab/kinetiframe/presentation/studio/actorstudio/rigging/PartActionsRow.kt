@@ -59,6 +59,9 @@ fun PartActionsRow(
     Surface(
         shape = RoundedCornerShape(Dimens.radiusPill),
         color = ActorStudioTokens.panelSurface,
+        // The bar is dark in every theme, so its icons must be light in every theme; without this
+        // they took the light theme's dark ink and almost vanished (T-041).
+        contentColor = ActorStudioTokens.onPanel,
         shadowElevation = ActorStudioTokens.floatingElevation,
         modifier = modifier,
     ) {

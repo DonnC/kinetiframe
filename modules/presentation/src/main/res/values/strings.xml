@@ -482,6 +482,8 @@
     <string name="layers_add">Add Layer</string>
     <string name="layers_empty">No layers</string>
     <string name="layers_menu">Layer actions</string>
+    <string name="layers_move_up">Move up</string>
+    <string name="layers_move_down">Move down</string>
     <string name="layers_duplicate">Duplicate</string>
     <string name="layers_merge_down">Merge down</string>
     <string name="layers_delete">Delete layer</string>
@@ -541,7 +543,6 @@
     <string name="actor_save_before_view_change">Save your edits before changing angles.</string>
     <string name="actor_views_in_rig_setup">Edit actor angles in rig setup. Existing performances keep the angle they were made for.</string>
     <string name="actor_performance_incompatible">Incompatible performance</string>
-    <string name="actor_performance_needs_project">Open Actor Studio from a project to save a performance.</string>
     <string name="actor_restore_artwork_failed">Could not restore actor artwork</string>
     <!-- %1$s lists the artwork files that could not be found. -->
     <string name="actor_artwork_missing">Missing actor artwork: %1$s</string>
@@ -1215,4 +1216,7 @@
     <string name="frame_studio_paste_after">Paste after selection</string>
     <string name="frame_studio_move_earlier">Move frame earlier</string>
     <string name="frame_studio_move_later">Move frame later</string>
+    <string name="color_wheel">Colour wheel</string>
+    <string name="color_opacity">Opacity</string>
+    <string name="color_brightness">Brightness</string>
 </resources>

@@ -33,6 +33,9 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
@@ -121,18 +124,33 @@ fun ColorPickerPanel(color: Color, onColorChanged: (Color) -> Unit, onDismiss: (
         if (palettes) {
             com.donnclab.kinetiframe.presentation.studio.color.PaletteBrowser(color, onColorChanged)
         } else {
+            // Screen readers name each control and read its value (T-042).
+            val hex = "#%06X".format(color.toArgb() and 0xFFFFFF)
+            val wheelName = stringResource(R.string.color_wheel)
+            val opacityName = stringResource(R.string.color_opacity)
+            val brightnessName = stringResource(R.string.color_brightness)
+            val hsv = FloatArray(3).also { android.graphics.Color.colorToHSV(color.toArgb(), it) }
             HsvColorPicker(
-                modifier = Modifier.size(pickerSize).clip(RoundedCornerShape(Dimens.radiusS)),
+                modifier = Modifier.size(pickerSize).clip(RoundedCornerShape(Dimens.radiusS)).semantics {
+                    contentDescription = wheelName
+                    stateDescription = hex
+                },
                 controller = controller,
                 initialColor = remember(palettes, wheelRestarts) { color.forWheel() },
                 onColorChanged = { envelope: ColorEnvelope -> if (envelope.fromUser) onColorChanged(envelope.color) },
             )
             AlphaSlider(
-                modifier = Modifier.width(pickerSize).height(EditorTokens.colorSliderHeight),
+                modifier = Modifier.width(pickerSize).height(EditorTokens.colorSliderHeight).semantics {
+                    contentDescription = opacityName
+                    stateDescription = "${(color.alpha * PERCENT).toInt()}%"
+                },
                 controller = controller,
             )
             BrightnessSlider(
-                modifier = Modifier.width(pickerSize).height(EditorTokens.colorSliderHeight),
+                modifier = Modifier.width(pickerSize).height(EditorTokens.colorSliderHeight).semantics {
+                    contentDescription = brightnessName
+                    stateDescription = "${(hsv[2] * PERCENT).toInt()}%"
+                },
                 controller = controller,
             )
             com.donnclab.kinetiframe.presentation.studio.color.QuickSwatches(color) { picked ->
@@ -176,3 +194,5 @@ private const val MIN_WHEEL_BRIGHTNESS = 0.2f
 private fun ColorPickerPreview() {
     ColorPicker(color = Color(0xFFE3B94F), onColorChanged = {})
 }
+
+private const val PERCENT = 100
