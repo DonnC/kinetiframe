@@ -225,6 +225,9 @@ sealed class StudioIntent : ViewIntent {
         data class DeleteFrames(val indices: List<Int>) : Frame()
         data class AddFrameAt(val index: Int) : Frame()
 
+        /** Adds [count] blank frames after the last one, so a film can be laid out to its length. */
+        data class AddFrames(val count: Int) : Frame()
+
         /** Holds the drawing at [source] over [first]..[last]; [source] may be anywhere in the range. */
         data class HoldDrawing(val first: Int, val last: Int, val source: Int = first) : Frame()
         data class EditDrawingScope(val index: Int, val allLinked: Boolean) : Frame()

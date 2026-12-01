@@ -260,8 +260,8 @@ fun HomeScreen(
     if (showNewProjectDialog) {
         AddProjectRoute(
             onDismiss = { showNewProjectDialog = false },
-            onCreate = { name, canvas, fps ->
-                onProjectIntent(ProjectManagerIntent.Create(name, canvas.dimensions, fps))
+            onCreate = { name, canvas, fps, frames ->
+                onProjectIntent(ProjectManagerIntent.Create(name, canvas.dimensions, fps, frames))
                 showNewProjectDialog = false
             },
         )

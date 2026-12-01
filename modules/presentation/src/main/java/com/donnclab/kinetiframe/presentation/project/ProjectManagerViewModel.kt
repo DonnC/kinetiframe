@@ -24,15 +24,15 @@ class ProjectManagerViewModel(
 
     override fun handleIntent(intent: ProjectManagerIntent) = when (intent) {
         ProjectManagerIntent.Reload -> reload()
-        is ProjectManagerIntent.Create -> create(intent.name, intent.stage, intent.fps)
+        is ProjectManagerIntent.Create -> create(intent.name, intent.stage, intent.fps, intent.frames)
         is ProjectManagerIntent.Rename -> rename(intent.projectId, intent.name)
         is ProjectManagerIntent.Delete -> delete(intent.projectId)
         is ProjectManagerIntent.Open -> sendEffect(ProjectManagerEffect.OpenProject(intent.projectId))
     }
 
-    private fun create(name: String, stage: StageDimensions, fps: Int) {
+    private fun create(name: String, stage: StageDimensions, fps: Int, frames: Int) {
         viewModelScope.launch {
-            when (val created = withContext(ioDispatcher) { catalog.create(name, stage, fps) }) {
+            when (val created = withContext(ioDispatcher) { catalog.create(name, stage, fps, frames) }) {
                 is StoreResult.Value -> {
                     reload()
                     sendEffect(ProjectManagerEffect.OpenProject(created.value.projectId))

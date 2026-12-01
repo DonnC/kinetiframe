@@ -11,9 +11,26 @@ class ActorPlacementManager(
     private val getState: () -> StudioState,
     private val updateState: ((StudioState) -> StudioState) -> Unit,
 ) {
+    /**
+     * Places a clip. In a film that already has frames, a clip running past the end is trimmed to
+     * end with the film (owner decision 2026-12-01), and its handles stretch it later. An empty
+     * one-frame project, or a clip that starts at or after the end, still grows the film to fit.
+     */
     fun add(reference: ActorPlacementReference) {
         require(reference.placementId !in getState().project.actorPlacements) { "Placement already exists" }
-        put(reference)
+        val total = getState().animation.totalFrames
+        val fits = total <= 1 || reference.startFrame >= total || endFrame(reference) <= total
+        put(
+            if (fits) {
+                reference
+            } else {
+                com.donnclab.kinetiframe.actors.domain.ActorPlacementTrimming.shorten(
+                    reference,
+                    reference.startFrame,
+                    total - reference.startFrame,
+                )
+            },
+        )
     }
     fun remove(placementId: String) = updateState { state ->
         state.copy(project = state.project.copy(actorPlacements = state.project.actorPlacements - placementId))

@@ -8,6 +8,10 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ### Changed
 
+- New Project takes an optional length in seconds and starts with that many blank frames; the
+  Frames grid's Add frames adds a chosen number at the end.
+- An actor performance placed in a film that already has frames is trimmed to end with the film
+  instead of lengthening it; its handles stretch it later.
 - Text has a frame range: new text starts on the frame it's added and runs to the end, and the
   text panel's Starts here and Ends here buttons time it from the playhead. Text saved before this
   still shows on every frame.

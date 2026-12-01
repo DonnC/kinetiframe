@@ -45,28 +45,30 @@ class ProjectCatalog(
         }
     }
 
-    /** Creates an empty one-frame project with one layer. */
-    suspend fun create(name: String, stage: StageDimensions, fps: Int): StoreResult<ProjectManifest> = runCatching {
-        requireNameAvailable(name, null)
-        val projectId = newId()
-        val time = now()
-        val mainLayer = Layer(name = "Main Layer", id = "main")
-        val document = ProjectSaveDocument(
-            project = ProjectDocument(id = projectId, stage = stage, fps = fps, layers = listOf(mainLayer)),
-            frameLayers = mapOf(0 to listOf(mainLayer)),
-            totalFrames = 1,
-        )
-        val manifest = ProjectManifest(
-            projectId = projectId,
-            displayName = name.trim(),
-            stage = stage,
-            fps = fps,
-            createdAtEpochMs = time,
-            updatedAtEpochMs = time,
-            totalFrames = document.totalFrames,
-        )
-        value(repository.save(manifest, document)).also { index(it) }
-    }.fold({ StoreResult.Value(it) }, { StoreResult.Failure(StoreFailure.PROJECT_NOT_CREATED, it) })
+    /** Creates a project with one layer and [frames] blank frames (one by default), so a film can
+     *  start at its planned length. */
+    suspend fun create(name: String, stage: StageDimensions, fps: Int, frames: Int = 1): StoreResult<ProjectManifest> =
+        runCatching {
+            requireNameAvailable(name, null)
+            val projectId = newId()
+            val time = now()
+            val mainLayer = Layer(name = "Main Layer", id = "main")
+            val document = ProjectSaveDocument(
+                project = ProjectDocument(id = projectId, stage = stage, fps = fps, layers = listOf(mainLayer)),
+                frameLayers = (0 until frames.coerceIn(1, MAX_FRAMES)).associateWith { listOf(mainLayer) },
+                totalFrames = frames.coerceIn(1, MAX_FRAMES),
+            )
+            val manifest = ProjectManifest(
+                projectId = projectId,
+                displayName = name.trim(),
+                stage = stage,
+                fps = fps,
+                createdAtEpochMs = time,
+                updatedAtEpochMs = time,
+                totalFrames = document.totalFrames,
+            )
+            value(repository.save(manifest, document)).also { index(it) }
+        }.fold({ StoreResult.Value(it) }, { StoreResult.Failure(StoreFailure.PROJECT_NOT_CREATED, it) })
 
     suspend fun rename(projectId: String, name: String): StoreResult<ProjectManifest> = runCatching {
         requireNameAvailable(name, projectId)
@@ -108,3 +110,5 @@ class ProjectCatalog(
         is StoreResult.Failure -> throw IllegalStateException(result.message, result.cause)
     }
 }
+
+private const val MAX_FRAMES = 1000

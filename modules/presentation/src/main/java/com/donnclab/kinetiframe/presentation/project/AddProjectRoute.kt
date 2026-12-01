@@ -19,7 +19,7 @@ import com.donnclab.kinetiframe.presentation.common.LocalAppPreferences
 @Composable
 fun AddProjectRoute(
     onDismiss: () -> Unit,
-    onCreate: (name: String, canvas: CanvasSizeSelection, fps: Int) -> Unit,
+    onCreate: (name: String, canvas: CanvasSizeSelection, fps: Int, frames: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val orientation = LocalAppPreferences.current.orientation
@@ -38,7 +38,9 @@ fun AddProjectRoute(
                 onStateChange = { formState = it },
                 onOpenCanvasSize = { showCanvasSize = true },
                 onBack = onDismiss,
-                onCreate = { onCreate(formState.name, formState.canvasSelection, formState.fps) },
+                onCreate = {
+                    onCreate(formState.name, formState.canvasSelection, formState.fps, formState.startFrames)
+                },
             ),
             modifier = modifier,
         )

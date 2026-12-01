@@ -927,6 +927,15 @@
     <string name="text_font">Font</string>
     <string name="text_select_font">Select Font</string>
     <string name="text_color">Color</string>
+    <string name="add_project_length">Length</string>
+    <string name="add_project_length_seconds">Seconds (optional)</string>
+    <string name="add_project_length_open">Leave empty to start with one frame and add as you go</string>
+    <string name="add_project_length_frames">Starts with %1$d blank frames</string>
+    <string name="frames_add_title">Add frames</string>
+    <string name="frames_add_count">Frames to add</string>
+    <string name="frames_add_result">The film will have %1$d frames (%2$.1f s)</string>
+    <string name="frames_add_limit">Add 1 to %1$d frames; a film holds at most 1000</string>
+    <string name="frames_add_confirm">Add</string>
     <string name="text_frames_range">Shows on frames %1$d to %2$d</string>
     <string name="text_frames_to_end">Shows from frame %1$d to the end</string>
     <string name="text_starts_here">Starts here</string>

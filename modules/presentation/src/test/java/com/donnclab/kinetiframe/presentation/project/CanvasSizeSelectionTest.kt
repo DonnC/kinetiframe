@@ -32,3 +32,13 @@ class CanvasSizeSelectionTest {
         assertEquals(CanvasPresets.TikTok, defaultCanvasFor(portrait, heldLandscape = true))
     }
 }
+
+class AddProjectLengthTest {
+    @Test
+    fun `a typed length becomes frames at the chosen rate, within limits`() {
+        assertEquals(1, AddProjectFormState().startFrames)
+        assertEquals(72, AddProjectFormState(fps = 12, length = "6").startFrames)
+        assertEquals(1, AddProjectFormState(length = "0").startFrames)
+        assertEquals(1000, AddProjectFormState(fps = 24, length = "999").startFrames)
+    }
+}
