@@ -247,10 +247,16 @@ fun CanvasInputLayer(
                                 val hitText = nodes.values.filterIsInstance<TextNode>().lastOrNull { node ->
                                     textHit(node, mappedPoint, displayDensity, fontRegistry)
                                 }
-                                if (hitText != null) {
-                                    onIntent(StudioIntent.Text.TriggerEditDialog(hitText.id))
-                                } else {
-                                    onIntent(StudioIntent.Text.TriggerAddTextDialog(mappedX, mappedY))
+                                // A first tap selects the text, so the panel shows its timing and
+                                // style; tapping the selected text edits its words.
+                                when {
+                                    hitText == null -> onIntent(
+                                        StudioIntent.Text.TriggerAddTextDialog(mappedX, mappedY),
+                                    )
+
+                                    hitText.isSelected -> onIntent(StudioIntent.Text.TriggerEditDialog(hitText.id))
+
+                                    else -> onIntent(StudioIntent.Text.SelectTextNode(hitText.id))
                                 }
                                 gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                                 return@pointerInteropFilter true
@@ -360,15 +366,22 @@ fun CanvasInputLayer(
                     constructionShape,
                     constructionPreviewPending,
                 )
-                if (constructionShape != null && constructionPreviewPending && gesture.constructionSession == null) {
-                    // A pending construction preview owns the canvas until Check or X;
+                // Starting the next shape confirms the one waiting, as drawing apps do, so a figure
+                // built from several shapes doesn't need a confirm tap between them.
+                val confirmsPending = constructionShape != null && constructionPreviewPending &&
+                    gesture.constructionSession == null && action == MotionEvent.ACTION_DOWN
+                if (confirmsPending) gesture.commitsPendingShape = true
+                if (!confirmsPending && constructionShape != null && constructionPreviewPending &&
+                    gesture.constructionSession == null
+                ) {
+                    // Otherwise a pending construction preview owns the canvas until Check or X;
                     // never fall through to freehand Brush input.
                     if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                         gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                     }
                     return@pointerInteropFilter true
                 }
-                if (canStartConstruction || gesture.constructionSession != null) {
+                if (confirmsPending || canStartConstruction || gesture.constructionSession != null) {
                     when (action) {
                         MotionEvent.ACTION_DOWN -> {
                             val session = ConstructionShapeSession(requireNotNull(constructionShape))
@@ -394,13 +407,14 @@ fun CanvasInputLayer(
                                         timestamp = event.eventTime,
                                     )
                                 session.update(sample)
-                                session.preview()?.let(onConstructionPreview)
+                                session.preview()?.let { gesture.previewShape(it, onIntent, onConstructionPreview) }
                             }
                             return@pointerInteropFilter true
                         }
 
                         MotionEvent.ACTION_UP -> {
-                            gesture.constructionSession?.complete()?.let(onConstructionPreview)
+                            gesture.constructionSession?.complete()
+                                ?.let { gesture.previewShape(it, onIntent, onConstructionPreview) }
                             gesture.constructionSession = null
                             gesture.activePointerSession.end(event.getPointerId(activePointerIndex))
                             return@pointerInteropFilter true

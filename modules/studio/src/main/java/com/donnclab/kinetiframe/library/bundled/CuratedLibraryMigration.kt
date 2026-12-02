@@ -66,7 +66,11 @@ class CuratedLibraryMigration(private val files: DocumentFileStore) {
             files.libraryRoot() to retainedLibrary,
             files.actorsRoot() to retainedActors,
         ).flatMap { (sourceRoot, retained) ->
-            sourceRoot.listFiles().orEmpty().filter { it.isDirectory && it.name !in retained }.map { sourceRoot to it }
+            sourceRoot.listFiles().orEmpty().filter {
+                // Performances saved to an actor sit beside projects; they're the animator's own work.
+                it.isDirectory && it.name !in retained &&
+                    !it.name.startsWith(com.donnclab.kinetiframe.actors.data.PerformanceRepository.SHELF_PREFIX)
+            }.map { sourceRoot to it }
         }
     }
 

@@ -6,6 +6,7 @@ import com.donnclab.kinetiframe.actors.rig.model.ActorTemplate
 import com.donnclab.kinetiframe.actors.rig.model.ActorTemplates
 import com.donnclab.kinetiframe.core.actor.document.ActorManifest
 import com.donnclab.kinetiframe.core.actor.document.ActorRevision
+import com.donnclab.kinetiframe.core.contracts.StoreResult
 import com.donnclab.kinetiframe.core.document.StageDimensions
 import com.donnclab.kinetiframe.data.storage.DocumentFileStore
 import com.donnclab.kinetiframe.presentation.R
@@ -205,6 +206,41 @@ class ActorStudioDocumentViewModelTest {
         assertEquals("project-film", effect.document.projectId)
         assertEquals("revision-1", effect.document.actorRevisionId)
         assertEquals(2_500_000L, effect.document.durationMicros)
+    }
+
+    @Test fun `saving from Actors, with no project, keeps the performance with the actor`() = runBlocking {
+        val store = DocumentFileStore(root)
+        val actor = ActorRepository(store)
+        val graph = ActorTemplates.create(ActorTemplate.HUMAN, StageDimensions.LandscapeHd)
+        actor.save(
+            ActorManifest(
+                actorId = "actor-alice",
+                displayName = "Alice",
+                templateId = ActorManifest.HUMAN_TEMPLATE_ID,
+                currentRevisionId = "revision-1",
+                createdAtEpochMs = 1,
+                updatedAtEpochMs = 1,
+            ),
+            ActorRevision(revisionId = "revision-1", actorId = "actor-alice", sceneGraph = graph, createdAtEpochMs = 1),
+        )
+        val performances = PerformanceRepository(store)
+        val model = ActorStudioDocumentViewModel(
+            ActorStudioTarget("actor-alice", null),
+            actor,
+            performances,
+            now = { 2 },
+            id = { "walk" },
+        )
+        model.state.first { !it.loading }
+        model.handleIntent(ActorStudioDocumentIntent.SavePerformance("Walk", emptyList(), durationMicros = 2_000_000L))
+        val saved = (
+            model.effect.first {
+                it is ActorStudioDocumentEffect.PerformanceSaved
+            } as ActorStudioDocumentEffect.PerformanceSaved
+            ).document
+        assertEquals(PerformanceRepository.actorShelf("actor-alice"), saved.projectId)
+        val listed = (performances.listForActor("actor-alice") as StoreResult.Value).value
+        assertEquals(listOf("performance-walk"), listed.map { it.performanceId })
     }
 
     @Test fun `saving a performance while a preset is applied keeps the preset`() = runBlocking {

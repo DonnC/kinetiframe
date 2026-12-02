@@ -35,8 +35,8 @@ class ActorPlacementManagerTest {
     }
 
     @Test fun `undoing a placement keeps frames that hold drawings or other clips`() {
-        manager.add(ActorPlacementReference("other", "walk", "actor", "revision", "Walk", 0, 10))
         manager.add(ActorPlacementReference("grow", "wave", "actor", "revision", "Wave", 0, 24))
+        manager.add(ActorPlacementReference("other", "walk", "actor", "revision", "Walk", 0, 10))
         val drawn =
             listOf(
                 com.donnclab.kinetiframe.core.document.Layer(name = "Main", id = "main", populatedFrames = setOf(15)),
@@ -46,6 +46,21 @@ class ActorPlacementManagerTest {
         manager.undoAdd("grow", 1)
         assertEquals(16, state.animation.totalFrames)
         assertEquals(15, state.animation.currentFrame)
+    }
+
+    @Test fun `a clip placed in a film with frames is trimmed to the film's end`() {
+        state = state.copy(animation = state.animation.copy(totalFrames = 72))
+        manager.add(ActorPlacementReference("tavi", "wave", "actor", "revision", "Wave", 58, 24))
+        assertEquals(72, state.animation.totalFrames)
+        val placed = state.project.actorPlacements.getValue("tavi")
+        assertEquals(58, placed.startFrame)
+        assertEquals(14, placed.durationFrames)
+    }
+
+    @Test fun `a clip placed at the film's end still grows it`() {
+        state = state.copy(animation = state.animation.copy(totalFrames = 72))
+        manager.add(ActorPlacementReference("after", "wave", "actor", "revision", "Wave", 72, 24))
+        assertEquals(96, state.animation.totalFrames)
     }
 
     @Test fun `moving duplicating and switching clips extend their visible frame range`() {

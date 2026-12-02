@@ -166,7 +166,7 @@ class ProjectFrameCompositor(
                 actorRenderer.draw(canvas, identity, renders)
             }
             project.nodes.values.filterIsInstance<com.donnclab.kinetiframe.core.document.TextNode>().filter {
-                it.isVisible
+                it.showsOn(frame)
             }.forEach { node ->
                 val typeface =
                     fontRegistry?.availableFonts?.firstOrNull { it.fileName == node.fontFileName }?.typeface

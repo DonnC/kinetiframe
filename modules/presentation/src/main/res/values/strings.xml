@@ -177,6 +177,7 @@
     <string name="pack_picker_search">Search packs &amp; items</string>
     <string name="pack_picker_empty">No matching packs</string>
     <string name="pack_tray_move">Move pack tray</string>
+    <string name="pack_tray_place">Place on the canvas</string>
     <string name="pack_tray_expand">Expand pack</string>
     <string name="pack_tray_minimize">Minimize pack</string>
     <string name="pack_tray_close">Close pack</string>
@@ -451,7 +452,7 @@
     <string name="linked_drawing_prompt">Choose where your next edits apply.</string>
     <string name="linked_drawing_this_frame">This frame only</string>
     <string name="linked_drawing_all_frames">All linked frames</string>
-    <string name="linked_drawing_hold_another">Hold another range</string>
+    <string name="linked_drawing_hold_another">Change held frames</string>
     <string name="video_framing_title">Video framing</string>
     <string name="video_crop_preview">Video crop preview</string>
     <string name="video_preview_unavailable">Preview unavailable. Your source is unchanged.</string>
@@ -482,6 +483,8 @@
     <string name="layers_add">Add Layer</string>
     <string name="layers_empty">No layers</string>
     <string name="layers_menu">Layer actions</string>
+    <string name="layers_move_up">Move up</string>
+    <string name="layers_move_down">Move down</string>
     <string name="layers_duplicate">Duplicate</string>
     <string name="layers_merge_down">Merge down</string>
     <string name="layers_delete">Delete layer</string>
@@ -541,7 +544,6 @@
     <string name="actor_save_before_view_change">Save your edits before changing angles.</string>
     <string name="actor_views_in_rig_setup">Edit actor angles in rig setup. Existing performances keep the angle they were made for.</string>
     <string name="actor_performance_incompatible">Incompatible performance</string>
-    <string name="actor_performance_needs_project">Open Actor Studio from a project to save a performance.</string>
     <string name="actor_restore_artwork_failed">Could not restore actor artwork</string>
     <!-- %1$s lists the artwork files that could not be found. -->
     <string name="actor_artwork_missing">Missing actor artwork: %1$s</string>
@@ -861,7 +863,10 @@
     <string name="tool_pose_limb">Pose Limb</string>
     <string name="tool_construction_shapes">Construction shapes</string>
     <string name="workspace_tools">Tools</string>
+    <string name="workspace_tools_hide">Hide tools</string>
+    <string name="workspace_tools_show">Show tools</string>
     <string name="workspace_tool_shapes">Shapes</string>
+    <string name="workspace_tool_packs">Packs</string>
     <string name="workspace_colour">Colour</string>
     <string name="workspace_collapse_layers">Hide layers panel</string>
     <string name="workspace_expand_layers">Show layers panel</string>
@@ -923,6 +928,22 @@
     <string name="text_font">Font</string>
     <string name="text_select_font">Select Font</string>
     <string name="text_color">Color</string>
+    <string name="camera_preview_banner">Camera preview: drawing is paused</string>
+    <string name="camera_preview_back_to_drawing">Back to drawing</string>
+    <string name="add_project_length">Length</string>
+    <string name="add_project_length_seconds">Seconds (optional)</string>
+    <string name="add_project_length_open">Leave empty to start with one frame and add as you go</string>
+    <string name="add_project_length_frames">Starts with %1$d blank frames</string>
+    <string name="frames_add_title">Add frames</string>
+    <string name="frames_add_count">Frames to add</string>
+    <string name="frames_add_result">The film will have %1$d frames (%2$.1f s)</string>
+    <string name="frames_add_limit">Add 1 to %1$d frames; a film holds at most 1000</string>
+    <string name="frames_add_confirm">Add</string>
+    <string name="text_frames_range">Shows on frames %1$d to %2$d</string>
+    <string name="text_frames_to_end">Shows from frame %1$d to the end</string>
+    <string name="text_starts_here">Starts here</string>
+    <string name="text_ends_here">Ends here</string>
+    <string name="text_to_the_end">Run to the end</string>
     <string name="pivot_confirm">Confirm pivot</string>
     <string name="pivot_cancel">Cancel pivot</string>
     <string name="palette_retry">Retry palettes</string>
@@ -1215,4 +1236,7 @@
     <string name="frame_studio_paste_after">Paste after selection</string>
     <string name="frame_studio_move_earlier">Move frame earlier</string>
     <string name="frame_studio_move_later">Move frame later</string>
+    <string name="color_wheel">Colour wheel</string>
+    <string name="color_opacity">Opacity</string>
+    <string name="color_brightness">Brightness</string>
 </resources>

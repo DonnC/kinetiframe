@@ -209,6 +209,20 @@ class StudioViewModelTest {
     }
 
     @Test
+    fun `starting the next shape keeps the preview open for it`() {
+        viewModel.handleIntent(StudioIntent.Draw.SelectConstructionShape(ConstructionShape.LINE))
+        val first = listOf(listOf(TouchPoint(0f, 0f), TouchPoint(10f, 10f)))
+        val second = listOf(listOf(TouchPoint(50f, 50f), TouchPoint(90f, 60f)))
+        viewModel.handleIntent(StudioIntent.Construction.SetPreview(first))
+
+        viewModel.handleIntent(StudioIntent.Construction.SetPreview(second, commitPending = true))
+
+        // The first is baked; the dock stays open for the new one, so the gesture isn't cancelled.
+        assertTrue(viewModel.state.value.constructionShape.previewActive)
+        assertEquals(second, viewModel.state.value.constructionShape.previewStrokes)
+    }
+
+    @Test
     fun `UpdateTransform updates pan and zoom`() {
         val newPan = Point2(100f, 200f)
         val newZoom = 2.5f

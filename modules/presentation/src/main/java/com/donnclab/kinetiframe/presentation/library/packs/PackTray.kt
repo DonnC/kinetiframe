@@ -3,6 +3,7 @@ package com.donnclab.kinetiframe.presentation.library.packs
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,12 +68,15 @@ sealed class PackDragEvent {
     data class Move(val delta: Offset) : PackDragEvent()
     data object End : PackDragEvent()
     data object Cancel : PackDragEvent()
+
+    /** A tap, not a drag: the caller places the drawing in the middle of the visible canvas. */
+    data class Tap(val item: PackTrayItem) : PackDragEvent()
 }
 
 /**
  * A floating panel of the drawings inside one pack. The user drags an item out and drops it
  * anywhere on the active frame -- a mouth pack's "Ah" might land dead center, an eye pack's
- * "Wink" off to one side -- rather than tapping to stamp a single item dead-center. This tray
+ * "Wink" off to one side. A tap places the item in the middle of the visible canvas instead. This tray
  * doesn't know or care what kind of drawings it holds; it just shows them and reports drags.
  *
  * Uses the same [com.donnclab.kinetiframe.presentation.studio.dock.DraggableDockState] every floating panel in
@@ -191,6 +195,8 @@ private fun PackTrayItemCell(item: PackTrayItem, onDrag: (PackDragEvent) -> Unit
         modifier = Modifier
             .size(LibraryTokens.trayItem)
             .onGloballyPositioned { coordinates -> positionInWindow = coordinates.positionInWindow() }
+            // Tapping places it too: people tap first, and screen readers can't drag.
+            .clickable(onClickLabel = stringResource(R.string.pack_tray_place)) { onDrag(PackDragEvent.Tap(item)) }
             .pointerInput(item.fileName) {
                 detectDragGestures(
                     onDragStart = { touch -> onDrag(PackDragEvent.Start(item, positionInWindow + touch)) },

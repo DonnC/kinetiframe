@@ -3,6 +3,7 @@ package com.donnclab.kinetiframe.presentation.studio.workspace
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,9 +29,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import com.composables.icons.lucide.Droplets
 import com.composables.icons.lucide.Eraser
+import com.composables.icons.lucide.EyeOff
+import com.composables.icons.lucide.Hand
 import com.composables.icons.lucide.Lasso
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Package
 import com.composables.icons.lucide.PaintBucket
 import com.composables.icons.lucide.Pen
 import com.composables.icons.lucide.Shapes
@@ -74,9 +80,19 @@ private val tools = listOf(
     WorkspaceTool(Lucide.Type, R.string.tool_text, { it.tool.activeTool == DrawingTool.TEXT }) {
         StudioIntent.Draw.SelectTool(DrawingTool.TEXT)
     },
+    // The phone dock's smudge and blur; the workspace panel had left them out.
+    WorkspaceTool(Lucide.Hand, R.string.tool_smudge, { it.tool.activeTool == DrawingTool.SMUDGE }) {
+        StudioIntent.Draw.SelectTool(DrawingTool.SMUDGE)
+    },
+    WorkspaceTool(Lucide.Droplets, R.string.tool_blur, { it.tool.activeTool == DrawingTool.BLUR }) {
+        StudioIntent.Draw.SelectTool(DrawingTool.BLUR)
+    },
 )
 
 private const val TOOLS_PER_ROW = 3
+
+/** The tools panel's Packs shortcut: whether a pack tray is open, and how to choose a pack. */
+internal data class WorkspacePacks(val open: Boolean, val onOpen: () -> Unit)
 
 /**
  * The tablet workspace's left panel: the tools as labelled tiles, the current colour with quick
@@ -84,7 +100,13 @@ private const val TOOLS_PER_ROW = 3
  * narrow popup beside a floating rail; a tablet has room to keep them in view while drawing.
  */
 @Composable
-internal fun WorkspaceToolPanel(state: StudioState, onIntent: (StudioIntent) -> Unit, modifier: Modifier = Modifier) {
+internal fun WorkspaceToolPanel(
+    state: StudioState,
+    onIntent: (StudioIntent) -> Unit,
+    onHide: () -> Unit,
+    packs: WorkspacePacks,
+    modifier: Modifier = Modifier,
+) {
     WorkspacePanelSurface(modifier.width(EditorTokens.workspaceToolPanelWidth)) {
         // Fits the height without scrolling: compact tiles, one colour row, and the tool's settings
         // in the rest. Only settings that cannot fit scroll, inside their own area.
@@ -92,13 +114,29 @@ internal fun WorkspaceToolPanel(state: StudioState, onIntent: (StudioIntent) -> 
             Modifier.fillMaxHeight().padding(Dimens.spaceM),
             verticalArrangement = Arrangement.spacedBy(Dimens.spaceS),
         ) {
-            PanelHeading(stringResource(R.string.workspace_tools))
-            tools.chunked(TOOLS_PER_ROW).forEach { row ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { PanelHeading(stringResource(R.string.workspace_tools)) }
+                // Hides the panel for the full view; the eye left over the canvas brings it back.
+                IconButton(onClick = onHide) {
+                    Icon(Lucide.EyeOff, stringResource(R.string.workspace_tools_hide), tint = EditorTokens.dark)
+                }
+            }
+            tools.chunked(TOOLS_PER_ROW).forEachIndexed { index, row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
                     row.forEach { tool ->
                         ToolTile(tool.icon, stringResource(tool.label), tool.selected(state), Modifier.weight(1f)) {
                             onIntent(tool.choose(state))
                         }
+                    }
+                    // Packs closes the last row: a shortcut to Library, Packs, lit while a tray is open.
+                    if (index == tools.lastIndex / TOOLS_PER_ROW) {
+                        ToolTile(
+                            Lucide.Package,
+                            stringResource(R.string.workspace_tool_packs),
+                            packs.open,
+                            Modifier.weight(1f),
+                            packs.onOpen,
+                        )
                     }
                 }
             }

@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -49,10 +50,13 @@ import com.donnclab.kinetiframe.presentation.common.windowWidthClass
 import com.donnclab.kinetiframe.presentation.studio.StudioViewModel
 import com.donnclab.kinetiframe.presentation.studio.actorstudio.hasActorStudioChanges
 import com.donnclab.kinetiframe.presentation.studio.actorstudio.sketch.ActorSketchEditor
+import com.donnclab.kinetiframe.presentation.studio.camera.CameraWorkspacePolicy
 import com.donnclab.kinetiframe.presentation.studio.timeline.LayerPanel
 import com.donnclab.kinetiframe.presentation.studio.timeline.durationFramesFor
 import com.donnclab.kinetiframe.presentation.studio.toUiText
+import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspacePacks
 import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolPanel
+import com.donnclab.kinetiframe.presentation.studio.workspace.WorkspaceToolsHandle
 import com.donnclab.kinetiframe.presentation.studio.workspace.usesWorkspace
 import com.donnclab.kinetiframe.studio.StudioEffect
 import com.donnclab.kinetiframe.studio.StudioIntent
@@ -247,7 +251,7 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
     /** Places a picked library item where its kind belongs. */
     fun applyLibraryPick(manifest: LibraryItemManifest) {
         panels.showLibraryPicker = false
-        panels.libraryPickerBackgroundsOnly = false
+        panels.libraryPickerOnly = null
         scope.launch {
             storage.pickFromLibrary(manifest, state.project.id, System.currentTimeMillis(), media.audioDirectory).fold(
                 onSuccess = { pick ->
@@ -358,7 +362,23 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                 !windowWidthClass().isCompact && ui.panels.layerSheetVisible
             }
             Row(Modifier.fillMaxSize().padding(innerPadding)) {
-                if (workspace && panelsShown) WorkspaceToolPanel(state, viewModel::handleIntent)
+                if (workspace && panelsShown && ui.panels.workspaceToolsOpen) {
+                    WorkspaceToolPanel(
+                        state,
+                        { intent ->
+                            // As on the phone dock: choosing a drawing tool leaves the camera preview.
+                            if (CameraWorkspacePolicy.selectsArtwork(intent)) ui.panels.cameraPreview.value = false
+                            viewModel.handleIntent(intent)
+                        },
+                        onHide = { ui.panels.workspaceToolsOpen = false },
+                        packs = WorkspacePacks(open = ui.tray.manifest != null) {
+                            // The same picker as Library, Packs; choosing one opens its tray.
+                            ui.panels.libraryPickerOnly =
+                                com.donnclab.kinetiframe.core.actor.document.LibraryItemKind.PACK
+                            ui.panels.showLibraryPicker = true
+                        },
+                    )
+                }
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     Box(
                         modifier = Modifier
@@ -373,11 +393,17 @@ internal fun EditorWorkspace(viewModel: StudioViewModel, host: EditorHost, folde
                             // both fill it, so a drag's window position minus this one is canvas-local.
                             .onGloballyPositioned { coordinates ->
                                 ui.tray.canvasRootPositionInWindow = coordinates.positionInWindow()
+                                ui.tray.canvasRootSize = coordinates.size.toSize()
                             },
                     ) {
                         EditorCanvasStack(viewModel, state, host, ui, storage.actorRendering, commands)
                         if (workspace && docksLayers && panelsShown) {
                             EditorSidePanel(Modifier.align(Alignment.TopEnd)) { EditorLayers(viewModel, state) }
+                        }
+                        if (workspace && panelsShown && !ui.panels.workspaceToolsOpen) {
+                            WorkspaceToolsHandle(ui.panels.workspaceToolsHandle, {
+                                ui.panels.workspaceToolsOpen = true
+                            })
                         }
                     }
                     if (workspace) WorkspaceDockedTracks(state, host, ui, storage, commands)

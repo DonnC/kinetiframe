@@ -34,9 +34,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +54,7 @@ import com.composables.icons.lucide.CheckCheck
 import com.composables.icons.lucide.ClipboardPaste
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Eye
+import com.composables.icons.lucide.ListPlus
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Redo
@@ -103,6 +107,13 @@ fun FrameStudio(
         }
     }
 
+    var addingFrames by remember { mutableStateOf(false) }
+    if (addingFrames) {
+        AddFramesDialog(state.animation.totalFrames, state.project.fps, onAdd = { count ->
+            onIntent(StudioIntent.Frame.AddFrames(count))
+            addingFrames = false
+        }, onDismiss = { addingFrames = false })
+    }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             modifier = Modifier.fillMaxSize().padding(Dimens.spaceM),
@@ -132,6 +143,9 @@ fun FrameStudio(
                         onIntent(StudioIntent.Draw.Redo)
                     }) { Icon(Lucide.Redo, stringResource(R.string.editor_redo)) }
 
+                    IconButton(onClick = { addingFrames = true }) {
+                        Icon(Lucide.ListPlus, stringResource(R.string.frames_add_title))
+                    }
                     val allSelected = selected.size == state.animation.totalFrames && state.animation.totalFrames > 0
                     IconButton(
                         onClick = {

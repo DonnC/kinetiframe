@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
 import com.donnclab.kinetiframe.core.document.DrawingTool
+import com.donnclab.kinetiframe.core.document.TextNode
 import com.donnclab.kinetiframe.designsystem.theme.KinetiFrameTheme
 import com.donnclab.kinetiframe.presentation.common.toAffine2D
 import com.donnclab.kinetiframe.presentation.common.toMatrix
@@ -96,7 +97,8 @@ fun RasterWorkspaceCanvas(
             onionSkinOpacity = state.onionSkin.opacity,
             cacheManager = cacheManager,
             activeLayerId = state.currentFrameLayers().getOrNull(state.layers.activeLayerIndex)?.id ?: "main",
-            nodes = state.scene.nodes,
+            // Text outside its frame range isn't drawn or hit on this frame.
+            nodes = state.scene.nodes.filterValues { it !is TextNode || it.showsOn(state.animation.currentFrame) },
             onTextNodeUpdate = { onIntent(StudioIntent.Text.UpdateTextNode(it)) },
             onTextNodeSelect = { onIntent(StudioIntent.Text.SelectTextNode(it)) },
             onIntent = onIntent,

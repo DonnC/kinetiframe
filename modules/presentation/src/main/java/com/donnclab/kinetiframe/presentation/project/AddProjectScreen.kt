@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -27,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -94,6 +96,27 @@ fun AddProjectScreen(state: AddProjectFormState, callbacks: AddProjectCallbacks,
             }
             SectionLabel(stringResource(R.string.add_project_frame_rate))
             FrameRatePicker(state.fps, { callbacks.onStateChange(state.copy(fps = it)) })
+            SectionLabel(stringResource(R.string.add_project_length))
+            CompactTextField(
+                value = state.length,
+                onValueChange = { typed ->
+                    callbacks.onStateChange(state.copy(length = typed.filter(Char::isDigit).take(3)))
+                },
+                label = { Text(stringResource(R.string.add_project_length_seconds)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                if (state.length.isEmpty()) {
+                    stringResource(R.string.add_project_length_open)
+                } else {
+                    stringResource(R.string.add_project_length_frames, state.startFrames)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = Dimens.spaceXs),
+            )
             Spacer(Modifier.height(Dimens.spaceXlPlus))
         }
     }

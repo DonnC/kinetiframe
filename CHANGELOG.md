@@ -6,6 +6,54 @@ Notable changes for people who use KinetiFrame are recorded here. The format fol
 
 ## Unreleased
 
+### Changed
+
+- The tablet tools panel has a Packs tile, a shortcut to choosing a pack from the Library; its tray
+  opens over the canvas and the tile stays lit while it's open. The panel's tiles now fill three even rows.
+- The bundled packs' drawings show readable names ("Smile", "Microphone") instead of IDs such as
+  "ls-mouth-smile", in the tray, for screen readers and in search.
+- New Project takes an optional length in seconds and starts with that many blank frames; the
+  Frames grid's Add frames adds a chosen number at the end.
+- An actor performance placed in a film that already has frames is trimmed to end with the film
+  instead of lengthening it; its handles stretch it later.
+- Text has a frame range: new text starts on the frame it's added and runs to the end, and the
+  text panel's Starts here and Ends here buttons time it from the playhead. Text saved before this
+  still shows on every frame.
+- Drawing the next shape confirms the one waiting, so a figure built from several shapes needs no
+  confirm tap between them.
+- Tapping a layer's name selects it; tapping the selected layer's name renames it, so choosing a
+  layer no longer opens the keyboard.
+- Tapping a drawing in a pack's tray places it in the middle of the visible canvas; dragging still
+  drops it where you let go. Screen readers get a Place on the canvas action.
+- On tablets, the eye on the Tools heading hides the tools panel for a full view; a small eye over
+  the canvas, which can be dragged aside, brings it back.
+- Performances can be saved from Actors as well as from a project. They belong to the actor, and any
+  project can place them.
+- New Project starts on a canvas that matches how you work: landscape (16:9) when the app is set
+  to landscape or the device is held that way, vertical (9:16) otherwise.
+- Layers can move up and down from their menu as well as by dragging the grip.
+
+### Fixed
+
+- The tablet text panel scrolls again, so a text's timing buttons are in reach; the font list
+  scrolls within its own height, which also fixes it in the phone's tool menu.
+- With the Text tool, the first tap on a text selects it; tapping it again edits its words.
+- A text's selection frame sits on its words instead of half a width to the left, and short words no
+  longer wrap their last letter onto a new line.
+- After saving a camera effect, picking a tablet tool returns to drawing, and a banner says when the
+  canvas is in camera preview, with Back to drawing.
+- The tablet tools panel has Smudge and Blur, which only the phone offered.
+- The tablet text tool's font list was empty.
+- Autosave could lose a whole session if the app was closed abruptly: it waited for a pause in
+  editing that might never come. It now also saves at least every 20 seconds while there are
+  changes, and whenever the app is paused.
+- At large text sizes, New Project's frame-rate chips no longer squeeze the last one into a column.
+- Actor Studio's bottom bar icons are light on its dark bar in the light theme too.
+- Screen readers name the colour wheel and its opacity and brightness sliders, with their values,
+  and Home's New project button.
+- On tablets, the studio bar's Background button opens the background menu again; it did nothing.
+- A held drawing's dialog labels its Change held frames button, the way to extend or move a hold.
+
 ## 0.1.1 - 2026-11-27
 
 A smaller app with one Tavi. The APK goes from 175 MB to 20 MB.

@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.composables.icons.lucide.ArrowDown
+import com.composables.icons.lucide.ArrowUp
 import com.composables.icons.lucide.CopyPlus
 import com.composables.icons.lucide.EllipsisVertical
 import com.composables.icons.lucide.Lucide
@@ -30,13 +32,18 @@ import com.donnclab.kinetiframe.presentation.R
 
 /** What a layer's menu can do; a null action is left out, such as Merge down on the bottom layer. */
 data class LayerMenuActions(
+    /** Up the stack, in front of the layer above; null on the top layer. */
+    val onMoveUp: (() -> Unit)?,
+    /** Down the stack, behind the layer below; null on the bottom layer. */
+    val onMoveDown: (() -> Unit)?,
     val onDuplicate: (() -> Unit)?,
     val onMergeDown: (() -> Unit)?,
     val onDelete: (() -> Unit)?,
 )
 
 /**
- * A layer's ⋮ menu: Duplicate, Merge down and Delete. Renaming isn't here: tapping the layer's
+ * A layer's ⋮ menu: Move up, Move down, Duplicate, Merge down and Delete. Moving is also a drag on
+ * the row's grip, as people expect; the menu items are for those who look for a command (T-022). Renaming isn't here: tapping the layer's
  * name selects it and opens the name for typing (owner feedback, replacing R3-27's menu item).
  */
 @Composable
@@ -47,6 +54,8 @@ fun LayerMenu(actions: LayerMenuActions, modifier: Modifier = Modifier) {
             Icon(Lucide.EllipsisVertical, stringResource(R.string.layers_menu), Modifier.size(EditorTokens.iconSmall))
         }
         DropdownMenu(open, onDismissRequest = { open = false }) {
+            actions.onMoveUp?.let { MenuItem(R.string.layers_move_up, Lucide.ArrowUp, it) { open = false } }
+            actions.onMoveDown?.let { MenuItem(R.string.layers_move_down, Lucide.ArrowDown, it) { open = false } }
             actions.onDuplicate?.let { MenuItem(R.string.layers_duplicate, Lucide.CopyPlus, it) { open = false } }
             actions.onMergeDown?.let { MenuItem(R.string.layers_merge_down, Lucide.Merge, it) { open = false } }
             actions.onDelete?.let { MenuItem(R.string.layers_delete, Lucide.Trash2, it) { open = false } }
@@ -69,5 +78,5 @@ private fun MenuItem(@StringRes label: Int, icon: ImageVector, action: () -> Uni
 @Preview(showBackground = true)
 @Composable
 private fun LayerMenuPreview() {
-    KinetiFrameTheme { LayerMenu(LayerMenuActions({}, null, {})) }
+    KinetiFrameTheme { LayerMenu(LayerMenuActions({}, null, {}, null, {})) }
 }

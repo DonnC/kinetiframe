@@ -30,8 +30,15 @@ data class TextNode(
         strokeWidthPx = 4f,
     ),
     val selectionTransform: Affine2D = Affine2D(),
+    /** The first frame the text shows on. Saved files without it show text from the start. */
+    val firstFrame: Int = 0,
+    /** The last frame it shows on, inclusive; null runs to the film's end, as older files did. */
+    val lastFrame: Int? = null,
 ) : BaseNode() {
     enum class TextAlignment { LEFT, CENTER, RIGHT }
+
+    /** Whether the text is on screen at [frame]: visible and inside its frame range. */
+    fun showsOn(frame: Int): Boolean = isVisible && frame >= firstFrame && (lastFrame == null || frame <= lastFrame)
 
     override fun copyWithTransform(x: Float, y: Float, rotation: Float, scaleX: Float, scaleY: Float): TextNode =
         copy(x = x, y = y, rotation = rotation, scaleX = scaleX, scaleY = scaleY)

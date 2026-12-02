@@ -34,6 +34,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.donnclab.kinetiframe.designsystem.theme.Dimens
 import com.donnclab.kinetiframe.designsystem.theme.KinetiFrameTheme
@@ -56,12 +58,23 @@ fun FrameRatePicker(fps: Int, onFpsChange: (Int) -> Unit, modifier: Modifier = M
     val resources = LocalResources.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
         BouncePreview(fps)
-        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
+        // Equal shares of one row, so the last chip can't be squeezed into a one-letter column at
+        // large text sizes (T-040); a label that still doesn't fit ends in an ellipsis.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
             COMMON_FPS.forEach { rate ->
                 FilterChip(
                     selected = rate == fps,
                     onClick = { onFpsChange(rate) },
-                    label = { Text(stringResource(R.string.fps_chip, rate)) },
+                    label = {
+                        Text(
+                            stringResource(R.string.fps_chip, rate),
+                            Modifier.fillMaxWidth(),
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    modifier = Modifier.weight(1f),
                 )
             }
         }

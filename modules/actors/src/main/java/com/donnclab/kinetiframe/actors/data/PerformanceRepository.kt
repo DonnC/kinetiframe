@@ -179,4 +179,16 @@ class PerformanceRepository(
     private fun <T> value(value: T): StoreResult<T> = StoreResult.Value(value)
     private fun failure(error: Throwable): StoreResult.Failure =
         StoreResult.Failure(StoreFailure.PERFORMANCE_STORAGE, error)
+
+    companion object {
+        /**
+         * Where a performance lives when it's saved straight from an actor, not from a project: a
+         * folder beside the projects with no project manifest, so project lists skip it while
+         * [listForActor] finds it like any other. Any project can then place it (T-010).
+         */
+        fun actorShelf(actorId: String): String = SHELF_PREFIX + actorId.take(MAX_ID - SHELF_PREFIX.length)
+
+        const val SHELF_PREFIX = "motions-"
+        private const val MAX_ID = 80
+    }
 }

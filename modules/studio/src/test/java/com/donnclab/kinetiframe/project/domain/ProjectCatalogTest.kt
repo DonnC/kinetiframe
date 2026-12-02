@@ -97,4 +97,10 @@ class ProjectCatalogTest {
         resolutionHeight = 1,
         thumbnailPath = null,
     )
+
+    @Test
+    fun `a project created with a length starts with that many blank frames`() = runBlocking {
+        val created = value(catalog.create("Showdown", StageDimensions.LandscapeHd, 12, frames = 72))
+        assertEquals(72, created.totalFrames)
+    }
 }

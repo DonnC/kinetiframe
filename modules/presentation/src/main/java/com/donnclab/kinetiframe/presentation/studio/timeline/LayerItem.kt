@@ -158,12 +158,10 @@ fun LayerItem(
                 .weight(1f)
                 .then(
                     if (!editing) {
-                        // Tapping the name selects the layer and opens its name for typing, so
-                        // renaming needs no menu (owner feedback). The rest of the row only selects.
-                        Modifier.clickable {
-                            onClick()
-                            onEdit()
-                        }
+                        // The first tap selects the layer; tapping the selected layer's name opens
+                        // it for typing, so renaming needs no menu (owner feedback) and choosing a
+                        // layer never pops the keyboard over the canvas.
+                        Modifier.clickable { if (isActive) onEdit() else onClick() }
                     } else {
                         Modifier
                     },

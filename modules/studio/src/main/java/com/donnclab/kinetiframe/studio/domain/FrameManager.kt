@@ -106,6 +106,12 @@ class FrameManager(
         }
     }
 
+    /** Appends blank frames one after another, stopping at the 1000-frame limit. */
+    fun addFrames(count: Int) {
+        val end = getState().animation.totalFrames
+        repeat(count.coerceIn(0, MAX_FRAMES - end)) { addFrameAt(end + it) }
+    }
+
     fun addFrameAt(index: Int, packTag: com.donnclab.kinetiframe.library.model.PackFrameTag? = null) {
         val currentState = getState()
         if (currentState.animation.totalFrames >= 1000) return
@@ -460,6 +466,8 @@ class FrameManager(
 
             is StudioIntent.Frame.AddFrameAt -> addFrameAt(intent.index)
 
+            is StudioIntent.Frame.AddFrames -> addFrames(intent.count)
+
             is StudioIntent.Frame.MoveFrame -> moveFrame(intent.from, intent.to)
 
             // Held drawings belong to CelHoldManager.
@@ -470,3 +478,5 @@ class FrameManager(
         }
     }
 }
+
+private const val MAX_FRAMES = 1000

@@ -15,7 +15,8 @@ data class ProjectManagerState(
 
 sealed interface ProjectManagerIntent : ViewIntent {
     data object Reload : ProjectManagerIntent
-    data class Create(val name: String, val stage: StageDimensions, val fps: Int) : ProjectManagerIntent
+    data class Create(val name: String, val stage: StageDimensions, val fps: Int, val frames: Int = 1) :
+        ProjectManagerIntent
     data class Rename(val projectId: String, val name: String) : ProjectManagerIntent
     data class Delete(val projectId: String) : ProjectManagerIntent
     data class Open(val projectId: String) : ProjectManagerIntent

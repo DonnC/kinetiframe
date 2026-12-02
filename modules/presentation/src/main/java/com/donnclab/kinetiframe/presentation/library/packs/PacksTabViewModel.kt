@@ -6,6 +6,7 @@ import com.donnclab.kinetiframe.core.actor.document.LibraryItemKind
 import com.donnclab.kinetiframe.core.actor.document.LibraryItemManifest
 import com.donnclab.kinetiframe.core.actor.document.LibraryScope
 import com.donnclab.kinetiframe.core.contracts.StoreResult
+import com.donnclab.kinetiframe.library.bundled.BundledPackNames
 import com.donnclab.kinetiframe.library.data.LibraryRepository
 import com.donnclab.kinetiframe.library.model.PackItemEntry
 import com.donnclab.kinetiframe.presentation.R
@@ -133,7 +134,14 @@ class PacksTabViewModel(
                                         previews[pack.libraryItemId] =
                                             loaded.value.second.items.sortedBy { it.index }.take(4)
                                         names[PackBrowserIndex.key(pack)] =
-                                            loaded.value.second.items.map { it.name + " " + it.desc }
+                                            loaded.value.second.items.map {
+                                                listOf(
+                                                    BundledPackNames.readable(it.name),
+                                                    it.name,
+                                                ).distinct().joinToString(" ") +
+                                                    " " +
+                                                    it.desc
+                                            }
                                     }
 
                                     is StoreResult.Failure -> Unit

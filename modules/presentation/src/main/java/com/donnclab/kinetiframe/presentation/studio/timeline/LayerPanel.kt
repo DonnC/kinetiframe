@@ -201,6 +201,16 @@ fun LayerPanel(
                             val below = allLayers.getOrNull(actualIndex - 1)
                             LayerMenu(
                                 LayerMenuActions(
+                                    onMoveUp = if (actualIndex < allLayers.lastIndex) {
+                                        { onIntent(StudioIntent.Layer.ReorderLayer(actualIndex, actualIndex + 1)) }
+                                    } else {
+                                        null
+                                    },
+                                    onMoveDown = if (actualIndex > 0) {
+                                        { onIntent(StudioIntent.Layer.ReorderLayer(actualIndex, actualIndex - 1)) }
+                                    } else {
+                                        null
+                                    },
                                     onDuplicate = if (raster) {
                                         { onIntent(StudioIntent.Layer.DuplicateLayer(actualIndex)) }
                                     } else {
