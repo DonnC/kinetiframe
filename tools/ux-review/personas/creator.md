@@ -19,8 +19,9 @@ run tests the path from idea to posted clip: vertical canvas, sound, ready-made 
 
 1. Start a vertical project for short video.
 2. Add a sound or voice clip to the timeline and find where the words are.
-3. Put a character in the scene and make its mouth move with the sound, using packs or the actor's
-   mouths if you can find them.
+3. Put a character in the scene: place Tavi · Drawn from Tracks, Actor performance (or a motion
+   preset), then make his mouth move with the sound, using the mouths pack or the actor's mouths.
+   Check he moves in step with the sound when you play it.
 4. Add a sticker, prop or background from a pack.
 5. Add a little hand-drawn flair: a few frames of motion lines or a reaction.
 6. Preview it, then export a vertical video ready to share.
